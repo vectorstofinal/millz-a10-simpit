@@ -89,6 +89,7 @@ None for the panel itself yet. The bench rig for the brake slider is with its [b
 
 ## Build log
 
+- [A small breakout PCB for the seat and brake panel, with all the spare copper milled away](/posts/seat-brake-breakout-pcb/) (2026-11-29)
 - [Emergency brake handle: the mockup fits, and a slider that snaps with magnets](/posts/emer-brake-slider-bench-rig/) (2026-11-27)
 - [Seat adjust and emergency brake: working out the shape](/posts/seat-emer-brake-shape/) (2026-11-26)
 - [A printed deck plate, and the AUX LTS panel in its console](/posts/printed-deck-plate/) (2026-11-25): where the opening for this panel comes from

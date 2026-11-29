@@ -49,6 +49,8 @@ export const files: SiteFile[] = [
     desc: 'Printed shroud glued over the extra-long header pins on the copper side. 41 x 11.8 x 9 mm, cavity 38.4 x 9.2.' },
   { id: 'trim-gauge-stl', path: '/files/aux-lts-pcb/header-pin-trim-gauge-8mm.stl', name: 'Header pin trim gauge 8mm.stl', kind: 'STL', group: 'AUX LTS board (PCB)', origin: 'original', view3d: true,
     desc: 'Cutting guide for long header pins: slide it over the pins on the copper side and cut flush with the top, leaving 8 mm above the copper. Same footprint as the shroud (41 x 11.8 mm, 38.4 x 9.2 slot), 8.0 mm tall.' },
+  { id: 'seat-breakout-pcb-vcarve', path: '/files/seat-breakout-pcb/seat-breakout-pcb-v1-vcarve-job.dxf', name: 'Seat breakout PCB v1 - VCarve job (back view, mm).dxf', kind: 'DXF (mm)', group: 'Seat adjust / EMER BRAKE PCB', origin: 'original',
+    desc: 'Breakout PCB for the seat adjust and emergency brake panel, copper side up, on a 55 x 32 mm blank. Layers: 1 pocket (0.8 mm end mill, select all six vectors), 2 drill 1.0 header, 2b drill wire pads (1.2 drawn, 1.0 works), 3 drill 3.2 screws, 5 outline. As milled 2026-11-29.' },
 
   // Laser tests
   { id: 'fit-strip', path: '/files/laser-tests/aux-lts-fit-test-strip.dxf', name: 'AUX LTS fit test strip.dxf', kind: 'DXF (mm)', group: 'Laser test files', origin: 'original',
