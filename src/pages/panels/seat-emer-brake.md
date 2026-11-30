@@ -2,20 +2,25 @@
 layout: ../../layouts/Page.astro
 title: Seat adjust and emergency brake panel
 eyebrow: Panel reference · Left console
-lede: The seat height switch and the emergency brake handle, in the forward corner of the left console. This one is still a design. A printed fit mockup has been on the console and the shape has been revised from it; the real panel is not built yet.
+lede: The seat height switch and the emergency brake handle, in the forward corner of the left console. The seat switch's acrylic panel is built and lit, and its breakout PCB is made. The box and the brake handle are still in progress.
 description: Seat adjust and emergency brake panel for the Millz A-10C sim cockpit. Shape worked out from reference photos and the sim, 3D model, planned controls and DCS-BIOS mapping.
 console: Left console
-status: Concept. Shape settled on a fit mockup; slider mechanism works on a bench rig.
-summary: Seat height toggle on an angled box and the pull-out EMER BRAKE handle beside it. Shape worked out from reference photos and the sim, then revised from a printed fit mockup. Not built yet.
-photo: /img/seat-emer-brake-3d-v20.png
+status: In progress. Seat switch panel built and lit, breakout PCB made; box and brake handle not finished.
+summary: Seat height toggle on an angled box and the pull-out EMER BRAKE handle beside it. The seat switch panel is built and backlit by a green LED strip; the box and brake handle are in progress.
+photo: /img/seat-panel-lit-bench.jpg
 ---
+
+<figure>
+  <img src="/img/seat-panel-lit-bench.jpg" alt="The seat adjust panel on the bench: a black acrylic panel with a toggle switch in the middle and the legends SEAT UP, DOWN and HOLD glowing green" width="1400" height="1545" />
+  <figcaption>The seat switch panel, lit on the bench. One short green LED strip in the middle layer lights all the legends.</figcaption>
+</figure>
 
 <figure>
   <a href="/3d/seat-emer-brake/"><img src="/img/seat-emer-brake-3d-v20.png" alt="3D model of the seat adjust and emergency brake corner: a dark box with an angled face carrying the SEAT UP / DOWN / HOLD toggle, and a striped EMER BRAKE handle rising from a small block beside it" width="1206" height="758" /></a>
   <figcaption>The concept model, as revised after the fit mockup. <a href="/3d/seat-emer-brake/">Open it in 3D</a> to turn it around and pull the brake handle.</figcaption>
 </figure>
 
-<div class="note">Last updated 2026-11-27. <strong>The real panel is not built yet.</strong> A printed fit mockup has been on the console, and the model shown here includes the changes that came out of it. The brake handle's slide mechanism works on a bench rig. The wiring and the backlight are not designed.</div>
+<div class="note">Last updated 2026-11-29. <strong>Built so far:</strong> the seat switch's acrylic panel, lit by its LED strip, and the <a href="/posts/seat-brake-breakout-pcb/">breakout PCB</a>, with its pin numbers checked on the carrier. <strong>Not finished:</strong> the printed box, the brake handle mechanism in the real box, the PCB's bracket and final wiring, and the DCS-BIOS sketch. The brake handle's slide mechanism works on a bench rig.</div>
 
 ## At a glance
 
@@ -26,7 +31,7 @@ photo: /img/seat-emer-brake-3d-v20.png
 | Starting point | [The Warthog Project](https://thewarthogproject.com) Seat Adjust panel and lower plate, for the plate outline and the switch panel layout |
 | Shape | Worked out from reference photos and the cockpit in the sim. [Build post](/posts/seat-emer-brake-shape/) |
 | 3D model | [Interactive model](/3d/seat-emer-brake/) |
-| Status | Concept. Shape settled on a fit mockup; slider mechanism works on a bench rig |
+| Status | In progress. Seat switch panel built and lit, breakout PCB made; box and brake handle not finished |
 
 ## Controls (planned)
 
@@ -35,7 +40,31 @@ photo: /img/seat-emer-brake-3d-v20.png
 | SEAT (UP / HOLD / DOWN) | 3-position toggle, ON-OFF-ON, spring return to center from both sides | `SEAT_ADJUST` | Full-size toggle with a printed paddle cap. Not wired yet |
 | EMER BRAKE | Pull-out handle | `EMER_BRAKE` | Slides straight out and back, 32 mm, on a flat bar. Magnets hold it at both ends and a microswitch closes at full pull. Works on a [bench rig](/posts/emer-brake-slider-bench-rig/); not built into the panel or wired yet |
 
-Control names are from the DCS-BIOS A-10C module. No header pins are assigned yet, so there is no code section on this page.
+Control names are from the DCS-BIOS A-10C module. There is no sketch yet, so there is no code section on this page.
+
+## Header pinout
+
+The panel uses the standard 26-pin ribbon from the [connector standard](/posts/panel-connector-standard/), through a small [breakout PCB](/posts/seat-brake-breakout-pcb/). Pin numbers are as the ribbon socket sees them, and were checked on the carrier with the socket scanner.
+
+| Header pin | Function |
+|---|---|
+| 1, 2 | LED strip + (dimmed 12 V backlight feed) |
+| 3 to 6 | Ground: LED strip -, toggle common, brake switch common |
+| 11 (D1) | Seat up |
+| 15 (D5) | Seat down |
+| 19 (D9) | Emergency brake (closes when the handle is pulled) |
+| all others | Not used |
+
+## Backlight
+
+<figure>
+  <img src="/img/seat-panel-lit-dark.jpg" alt="The same panel with the room lights off. The legends glow an even green. A little light also shows at the mounting notches and along one edge." loading="lazy" width="1400" height="1545" />
+  <figcaption>Lights off. The legends are even from end to end.</figcaption>
+</figure>
+
+This is my first panel lit by an LED strip instead of individual LEDs. A 75 mm piece of green COB strip sits on edge in a C-shaped slot around the toggle, cut into a clear acrylic middle layer with a painted back. The light is nice and even. A little escapes at the mounting notches and along one edge; I'll paint edges as needed.
+
+One thing for next time: the hole in the base layer for the strip's wires. I drew it at 3 mm and had to open it to 5/32 in, and even that was snug with heat shrink on the leads. It will be 5 mm from now on.
 
 ## The shape
 
@@ -85,7 +114,7 @@ No files here yet. They'll go up once the shape has settled.
 
 ## Files
 
-None for the panel itself yet. The bench rig for the brake slider is with its [build post](/posts/emer-brake-slider-bench-rig/).
+The breakout PCB's milling file is with its [build post](/posts/seat-brake-breakout-pcb/). The bench rig for the brake slider is with [its post](/posts/emer-brake-slider-bench-rig/). The acrylic and printed part files will go up when the panel is finished.
 
 ## Build log
 
