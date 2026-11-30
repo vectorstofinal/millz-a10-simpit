@@ -1,8 +1,9 @@
 ---
 import '../styles/global.css';
+import MillzShopMark from '../components/MillzShopMark.astro';
 interface Props { title?: string; description?: string; }
-const { title, description = 'Building a replica A-10C Warthog sim cockpit in the millz shop. Laser settings, feeds and speeds, PCB files, STLs and build notes, free to use.' } = Astro.props;
-const siteName = 'Millz A-10 SimPit';
+const { title, description = 'Building a replica A-10C II Warthog sim cockpit in the millz shop. Laser settings, feeds and speeds, PCB files, STLs and build notes, free to use.' } = Astro.props;
+const siteName = 'Millz A-10C II SimPit';
 const fullTitle = title ? `${title} · ${siteName}` : siteName;
 const path = Astro.url.pathname;
 const nav = [
@@ -38,7 +39,7 @@ const isCurrent = (href: string) => href === '/' ? (path === '/' || path.startsW
 <body>
   <header class="site-head">
     <div class="wrap">
-      <a class="brand" href="/">Millz <b>A-10</b> SimPit</a>
+      <a class="brand" href="/">Millz <b>A-10C II</b> SimPit</a>
       <nav class="nav" aria-label="Main">
         {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
       </nav>
@@ -49,7 +50,7 @@ const isCurrent = (href: string) => href === '/' ? (path === '/' || path.startsW
   </main>
   <footer class="site-foot">
     <div class="wrap">
-      <span>Built in the millz shop. Original files are CC0: use them however you like.</span>
+      <span class="foot-made"><a class="foot-mark" href="/about/#the-shop" aria-label="About the shop"><MillzShopMark height={20} /></a><span>Built in the millz shop. Original files are CC0: use them however you like.</span></span>
       <span><a href="/about/#credits">Credits &amp; licensing</a> · <a href="/rss.xml">RSS</a></span>
     </div>
   </footer>

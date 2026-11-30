@@ -68,7 +68,12 @@ img { max-width: 100%; height: auto; }
 
 /* Footer */
 .site-foot { border-top: 1px solid var(--line); margin-top: 72px; color: var(--muted); font-size: 14px; }
-.site-foot .wrap { padding-block: 28px 40px; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
+.site-foot .wrap { padding-block: 28px 40px; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; align-items: center; }
+.site-foot .foot-made { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.site-foot .foot-mark { display: inline-flex; color: var(--ink); }
+.millzshop-mark { display: block; width: auto; }
+.shop-mark { margin: 4px 0 20px; }
+.shop-mark img { display: block; width: min(360px, 80%); height: auto; background: none; }
 
 /* Type */
 .eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
