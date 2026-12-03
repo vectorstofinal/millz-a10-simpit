@@ -2,25 +2,25 @@
 layout: ../../layouts/Page.astro
 title: Seat adjust and emergency brake panel
 eyebrow: Panel reference · Left console
-lede: The seat height switch and the emergency brake handle, in the forward corner of the left console. The seat switch's acrylic panel is built and lit, and its breakout PCB is made. The box and the brake handle are still in progress.
-description: Seat adjust and emergency brake panel for the Millz A-10C sim cockpit. Shape worked out from reference photos and the sim, 3D model, planned controls and DCS-BIOS mapping.
+lede: The seat height switch and the emergency brake handle, in the forward corner of the left console. Finished and tested in DCS on the bench.
+description: Seat adjust and emergency brake panel for the Millz A-10C sim cockpit. Shape worked out from reference photos and the sim, 3D model, header pinout, controls and DCS-BIOS code.
 console: Left console
-status: In progress. Seat switch panel built and lit, breakout PCB made; box and brake handle not finished.
-summary: Seat height toggle on an angled box and the pull-out EMER BRAKE handle beside it. The seat switch panel is built and backlit by a green LED strip; the box and brake handle are in progress.
-photo: /img/seat-panel-lit-bench.jpg
+status: Complete. Tested in DCS on the bench; not yet installed in the console.
+summary: Seat height toggle on an angled box and the pull-out EMER BRAKE handle beside it. Backlit by a green LED strip. Finished and working in DCS.
+photo: /img/seat-emer-brake-finished.jpg
 ---
 
 <figure>
-  <img src="/img/seat-panel-lit-bench.jpg" alt="The seat adjust panel on the bench: a black acrylic panel with a toggle switch in the middle and the legends SEAT UP, DOWN and HOLD glowing green" width="1400" height="1545" />
-  <figcaption>The seat switch panel, lit on the bench. One short green LED strip in the middle layer lights all the legends.</figcaption>
+  <img src="/img/seat-emer-brake-finished.jpg" alt="The finished seat adjust and emergency brake panel on the bench: a black printed box with an angled face carrying the lit SEAT UP, DOWN and HOLD toggle panel, and a gray EMER BRAKE handle with a yellow and black striped decal standing in front of it" width="1600" height="1200" />
+  <figcaption>The finished panel on the bench, lit and plugged into the carrier PCB.</figcaption>
 </figure>
 
 <figure>
   <a href="/3d/seat-emer-brake/"><img src="/img/seat-emer-brake-3d-v20.png" alt="3D model of the seat adjust and emergency brake corner: a dark box with an angled face carrying the SEAT UP / DOWN / HOLD toggle, and a striped EMER BRAKE handle rising from a small block beside it" width="1206" height="758" /></a>
-  <figcaption>The concept model, as revised after the fit mockup. <a href="/3d/seat-emer-brake/">Open it in 3D</a> to turn it around and pull the brake handle.</figcaption>
+  <figcaption>The 3D model, as revised after the fit mockup. <a href="/3d/seat-emer-brake/">Open it in 3D</a> to turn it around and pull the brake handle.</figcaption>
 </figure>
 
-<div class="note">Last updated 2026-11-29. <strong>Built so far:</strong> the seat switch's acrylic panel, lit by its LED strip, and the <a href="/posts/seat-brake-breakout-pcb/">breakout PCB</a>, with its pin numbers checked on the carrier. <strong>Not finished:</strong> the printed box, the brake handle mechanism in the real box, the PCB's bracket and final wiring, and the DCS-BIOS sketch. The brake handle's slide mechanism works on a bench rig.</div>
+<div class="note">Last updated 2026-12-03. <strong>The panel is complete</strong> and tested on the bench through the carrier PCB: the seat switch, the brake handle and the backlight all work in DCS (<a href="/posts/seat-emer-brake-panel-complete/">build post</a>). <strong>Not done yet:</strong> a little paint where light leaks at one edge, installing it in the console, and posting the acrylic and printed part files.</div>
 
 ## At a glance
 
@@ -31,20 +31,20 @@ photo: /img/seat-panel-lit-bench.jpg
 | Starting point | [The Warthog Project](https://thewarthogproject.com) Seat Adjust panel and lower plate, for the plate outline and the switch panel layout |
 | Shape | Worked out from reference photos and the cockpit in the sim. [Build post](/posts/seat-emer-brake-shape/) |
 | 3D model | [Interactive model](/3d/seat-emer-brake/) |
-| Status | In progress. Seat switch panel built and lit, breakout PCB made; box and brake handle not finished |
+| Status | Complete. Tested in DCS on the bench; not yet installed in the console |
 
-## Controls (planned)
+## Controls
 
-| Control | Part | DCS-BIOS | Notes |
-|---|---|---|---|
-| SEAT (UP / HOLD / DOWN) | 3-position toggle, ON-OFF-ON, spring return to center from both sides | `SEAT_ADJUST` | Full-size toggle with a printed paddle cap. Not wired yet |
-| EMER BRAKE | Pull-out handle | `EMER_BRAKE` | Slides straight out and back, 32 mm, on a flat bar. Magnets hold it at both ends and a microswitch closes at full pull. Works on a [bench rig](/posts/emer-brake-slider-bench-rig/); not built into the panel or wired yet |
+| Control | Part | Header pin | DCS-BIOS | Notes |
+|---|---|---|---|---|
+| SEAT (UP / HOLD / DOWN) | 3-position toggle, ON-OFF-ON, spring return to center from both sides | 11 (up), 15 (down) | `SEAT_ADJUST` | DCS takes 0 as seat up, 1 as hold and 2 as seat down |
+| EMER BRAKE | Pull-out handle on a flat slide bar, 32 mm travel. Magnets hold it at both ends; a microswitch closes at full pull | 19 | `EMER_BRAKE` | 1 = handle pulled |
 
-Control names are from the DCS-BIOS A-10C module. There is no sketch yet, so there is no code section on this page.
+Control names are from the DCS-BIOS A-10C module. Both directions were found by testing in DCS on 2026-12-03.
 
 ## Header pinout
 
-The panel uses the standard 26-pin ribbon from the [connector standard](/posts/panel-connector-standard/), through a small [breakout PCB](/posts/seat-brake-breakout-pcb/). Pin numbers are as the ribbon socket sees them, and were checked on the carrier with the socket scanner.
+The panel uses the standard 26-pin ribbon from the [connector standard](/posts/panel-connector-standard/), through a small [breakout PCB](/posts/seat-brake-breakout-pcb/). Pin numbers are as the ribbon socket sees them, and were checked on the carrier with the socket scanner. The backlight draws about 33 mA at 12 V.
 
 | Header pin | Function |
 |---|---|
@@ -62,9 +62,41 @@ The panel uses the standard 26-pin ribbon from the [connector standard](/posts/p
   <figcaption>Lights off. The legends are even from end to end.</figcaption>
 </figure>
 
-This is my first panel lit by an LED strip instead of individual LEDs. A 75 mm piece of green COB strip sits on edge in a C-shaped slot around the toggle, cut into a clear acrylic middle layer with a painted back. The light is nice and even. A little escapes at the mounting notches and along one edge; I'll paint edges as needed.
+This is my first panel lit by an LED strip instead of individual LEDs. A 75 mm piece of green COB strip sits on edge in a C-shaped slot around the toggle, cut into a clear acrylic middle layer with a painted back. The light is nice and even. A little escapes at the mounting notches and along one edge; I'll paint edges as needed. The strip's lit face points outward, away from the toggle. The outer edges of the middle layer are painted white then black with the slot masked, and the edges of the top layer are painted black.
 
 One thing for next time: the hole in the base layer for the strip's wires. I drew it at 3 mm and had to open it to 5/32 in, and even that was snug with heat shrink on the leads. It will be 5 mm from now on.
+
+## DCS-BIOS code
+
+The panel has no microcontroller of its own; it runs on its console box's Arduino Mega. These are the lines that drive it, ready to drop into the box sketch. Only the pin macro changes with the socket the panel plugs into. This matches version 3 of the sketch, tested in DCS on the carrier PCB on 2026-12-03.
+
+```cpp
+// Seat adjust / EMER BRAKE panel (left console). DCS-BIOS Arduino library, A-10C module.
+// Socket pin map: set for the box socket this panel plugs into.
+// Shown for socket S1 of the carrier: ribbon pins 11-20 (D1-D10) -> Mega D22-D31.
+#define SEAT_D(n) (21 + (n))   // socket D1..D10 -> Mega pin
+
+// Seat height toggle: first pin sends 0, second sends 2; neither closed = 1 (hold).
+// DCS takes 0 as seat UP and 2 as seat DOWN, so the UP pin goes first.
+DcsBios::Switch3Pos seatAdjust("SEAT_ADJUST", SEAT_D(1), SEAT_D(5));    // pins 11 (up), 15 (down)
+
+// EMER BRAKE handle: the switch closes when the handle is pulled, which sends 1.
+DcsBios::Switch2Pos emerBrake("EMER_BRAKE", SEAT_D(9), false, 10);      // pin 19
+```
+
+- Both control names are checked against the DCS-BIOS A-10C module.
+- **Switch directions come from testing, not documentation.** DCS-BIOS describes `SEAT_ADJUST` as 0 = down and 2 = up. In the sim it is the other way round. `EMER_BRAKE` 1 = pulled.
+- **Startup sync belongs to the box sketch, not the panel.** Copy `StreamWatch` and `updateStartupSync` from the full sketch, so the sim learns where the brake handle is when a mission starts.
+- **The backlight isn't in this code.** In the finished pit it's dimmed locally by the console box from the lighting knob, with no DCS in the loop.
+- Full sketch as tested: [Seat_EMER_BRAKE_dcsbios.ino (v3)](/files/controller-box/Seat_EMER_BRAKE_dcsbios.ino). Set `PANEL_SOCKET` to the socket in use. For bench testing with no lighting knob, it also dims the backlight from the console light brightness that DCS exports (`INT_CONSOLE_L_BRIGHT`), so the CONSOLE knob in the sim dims the real panel; `BACKLIGHT_MODE` switches that to full on or off. It drives this panel only, so loading it replaces the AUX LTS sketch on the same Mega.
+- With the DCS-BIOS bridge disconnected, the Serial Monitor at 250000 baud shows each message as you work the controls (`SEAT_ADJUST 2`, `EMER_BRAKE 1`).
+
+## Known quirks
+
+- **The seat switch direction is the reverse of the DCS-BIOS description.** See the code notes above.
+- **A little light leaks** onto the plate under the bottom edge of the seat panel. Paint will fix it.
+- **The box's lid is held on with a small amount of hot glue,** so it can come off again.
+- **The test sketch's backlight follows the sim.** In a cold, dark jet the legends are off until the sim's console lights have power.
 
 ## The shape
 
@@ -110,14 +142,16 @@ Changes made after trying it in place:
 
 The first version of the model had the handle touching the AUX LTS panel's NVIS toggle at full pull. With these changes the model shows about 8 mm between them. The nearest control is now that panel's left dimmer knob, about 3 mm from the handle at full pull.
 
-No files here yet. They'll go up once the shape has settled.
-
 ## Files
 
-The breakout PCB's milling file is with its [build post](/posts/seat-brake-breakout-pcb/). The bench rig for the brake slider is with [its post](/posts/emer-brake-slider-bench-rig/). The acrylic and printed part files will go up when the panel is finished.
+- **Firmware:** [Seat_EMER_BRAKE_dcsbios.ino (v3)](/files/controller-box/Seat_EMER_BRAKE_dcsbios.ino) · [Carrier_socket_scan.ino](/files/controller-box/Carrier_socket_scan.ino) for checking which pin each control lands on and for switching the backlight on with no other sketch
+- The breakout PCB's milling file is with its [build post](/posts/seat-brake-breakout-pcb/).
+- The bench rig for the brake slider is with [its post](/posts/emer-brake-slider-bench-rig/).
+- The acrylic and printed part files aren't posted yet.
 
 ## Build log
 
+- [Seat adjust and emergency brake panel: finished and working in DCS](/posts/seat-emer-brake-panel-complete/) (2026-12-03)
 - [A small breakout PCB for the seat and brake panel, with all the spare copper milled away](/posts/seat-brake-breakout-pcb/) (2026-11-29)
 - [Emergency brake handle: the mockup fits, and a slider that snaps with magnets](/posts/emer-brake-slider-bench-rig/) (2026-11-27)
 - [Seat adjust and emergency brake: working out the shape](/posts/seat-emer-brake-shape/) (2026-11-26)

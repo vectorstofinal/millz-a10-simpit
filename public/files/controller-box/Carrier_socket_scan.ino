@@ -1,7 +1,7 @@
 /*
   A-10C simpit - Mega carrier socket scanner (no DCS-BIOS, no libraries)
 
-  SKETCH VERSION: 2   (2026-11-25)
+  SKETCH VERSION: 4   (2026-12-03)
   Version rule: this number goes up by one every time this sketch is changed. Never reuse a number.
   History:
     v1  2026-11-25  First version. Watches every Mega pin that goes to a carrier socket and prints
@@ -14,6 +14,13 @@
                     pulls it away from there (a knob). The start-up list shows only the analog
                     inputs with something connected. Send r in the Serial Monitor to re-check
                     after plugging or unplugging a panel.
+    v3  2026-12-03  Backlight test: send l in the Serial Monitor to switch the panel backlight
+                    full on, send l again for off. It drives the dim line (D12) steady high or
+                    low, no PWM. Needs 12 V on the carrier and JP5 (MASTER) bridged. The
+                    backlight still starts off.
+    v4  2026-12-03  The backlight command is now the word led (J asked; the single letter l was
+                    mistaken for the digit 1). Commands are read as whole words, upper or lower
+                    case, with any line-ending setting. An unknown command prints the list.
 
   Use   : upload, open the Serial Monitor at 115200 baud, then operate ONE control at a time.
           Turn the DCS-BIOS Bridge connection off first (it holds the COM port).
@@ -21,16 +28,19 @@
           for a knob, the analog pin and its reading (0..1023) each time it moves 16 counts.
           After each pin comes where the carrier v1.2 DESIGN says that pin goes (socket, ribbon
           pin). If the control you touched is on a different ribbon pin, the design map is wrong.
-  NOTE  : uploading this replaces whatever sketch is on the Mega. The backlight stays off (D12 low).
+  NOTE  : uploading this replaces whatever sketch is on the Mega. The backlight starts off (D12 low);
+          send led to switch it full on or off (12 V on, JP5 bridged). Every socket whose jumper
+          is on DIM1 lights together.
           A knob that is parked at its very top end looks unconnected until it is first moved.
 
   Pins watched: D2-D11, D14-D17, D22-D53 with the internal pull-up; A0-A15 as analog.
   Not touched : D0/D1 (USB serial), D13 (on-board LED), D18-D21 (free pins).
 */
 
-#define SKETCH_VERSION 2
+#define SKETCH_VERSION 4
 
-const uint8_t PIN_DIM = 12;              // dim line (through JP5): held low so the LEDs stay off
+const uint8_t PIN_DIM = 12;              // dim line (through JP5): low = LEDs off, high = full on (led toggles it)
+bool ledsOn = false;
 const unsigned long DEBOUNCE_MS = 15;
 const unsigned long ANALOG_POLL_MS = 50;
 const unsigned long VERIFY_MS = 500;     // one connected analog input is re-checked this often
@@ -149,6 +159,7 @@ void setup() {
 
   checkAnalogInputs();
   Serial.println(F("Now operate one control at a time. Send r to re-check the analog inputs."));
+  Serial.println(F("Send led to switch the backlight full on / off (needs 12 V and JP5 bridged)."));
 }
 
 void loop() {
@@ -194,8 +205,32 @@ void loop() {
     verifyOneAnalog();
   }
 
+  // Commands are whole words typed in the Serial Monitor: "led" or "r". A command ends at a line
+  // ending, or 100 ms after its last character if the monitor is set to "No line ending".
+  static char cmd[8];
+  static uint8_t cmdLen = 0;
+  static unsigned long cmdLastMs = 0;
+  bool cmdDone = false;
   while (Serial.available() > 0) {
     char c = (char)Serial.read();
-    if (c == 'r' || c == 'R') checkAnalogInputs();
+    cmdLastMs = now;
+    if (c == '\r' || c == '\n') { cmdDone = (cmdLen > 0); break; }
+    if (c >= 'A' && c <= 'Z') c = c - 'A' + 'a';
+    if (cmdLen < sizeof(cmd) - 1) cmd[cmdLen++] = c;
+  }
+  if (!cmdDone && cmdLen > 0 && now - cmdLastMs >= 100) cmdDone = true;
+  if (cmdDone) {
+    cmd[cmdLen] = 0;
+    cmdLen = 0;
+    if (strcmp(cmd, "r") == 0) {
+      checkAnalogInputs();
+    } else if (strcmp(cmd, "led") == 0) {
+      ledsOn = !ledsOn;
+      digitalWrite(PIN_DIM, ledsOn ? HIGH : LOW);
+      Serial.println(ledsOn ? F("Backlight ON (D12 high, full brightness)") : F("Backlight OFF (D12 low)"));
+    } else {
+      Serial.print(F("Unknown command: "));  Serial.print(cmd);
+      Serial.println(F("   (commands: led = backlight on / off, r = re-check the analog inputs)"));
+    }
   }
 }

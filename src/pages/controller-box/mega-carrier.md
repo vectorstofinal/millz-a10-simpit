@@ -167,7 +167,7 @@ With no Mega fitted, the dim line can be driven from a bench supply at J8's top 
 
 ## Test sketches
 
-- [Carrier_socket_scan.ino](/files/controller-box/Carrier_socket_scan.ino): prints which Mega pin moved when you work a control, with the socket and ribbon pin the design assigns to it. Run this first on any new carrier, socket or panel.
+- [Carrier_socket_scan.ino](/files/controller-box/Carrier_socket_scan.ino): prints which Mega pin moved when you work a control, with the socket and ribbon pin the design assigns to it. Run this first on any new carrier, socket or panel. Type `led` in the Serial Monitor to switch the backlight full on or off (12 V connected, JP5 bridged).
 - [LED_dim_play.ino](/files/controller-box/LED_dim_play.ino): backlight dimming from the Serial Monitor, on D12. Needs JP5 bridged.
 - [AUX_LTS_dcsbios.ino](/files/controller-box/AUX_LTS_dcsbios.ino): the AUX LTS panel on socket S1, for DCS. It also dims the backlight on D12 from a knob wired to socket S3 (pin 7 = 5 V, pin 21 = ground, pin 22 = wiper) and reports that knob to DCS as the console-lights knob.
 
