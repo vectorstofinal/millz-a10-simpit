@@ -3,7 +3,7 @@ layout: ../layouts/Page.astro
 title: Equipment
 eyebrow: What's in the millz shop
 lede: The machines, software and supplies behind this build, and what each one actually does in it. Settings I've proven on them are on the settings page.
-description: The CNC router, laser, 3D printer, software and materials used to build the Millz A-10C sim cockpit.
+description: The CNC router, laser, 3D printers, software and materials used to build the Millz A-10C sim cockpit.
 ---
 
 <div class="note">Settings for all of these are on the <a href="/settings/">settings page</a>. Nothing here is sponsored; it's just what I have.</div>
@@ -52,16 +52,29 @@ A CO2 laser can't touch copper (it reflects 10.6 µm), so PCBs stay on the route
 - In LightBurn's Optimization Settings, I keep **Order by Layer/Priority** and **Cut inner shapes first** on. Both are saved in the `.lbrn2` file.
 - Engrave layers sit above cut layers in the layer list, so they run first.
 
-## 3D printer: Prusa XL
+## 3D printers
+
+FDM only; no resin printer in the shop.
+
+### Bambu Lab H2D
+
+| Spec | Detail |
+|---|---|
+| Nozzles | Two (dual-nozzle machine) |
+| In the shop since | December 2026 |
+
+The first print off it came out really clean, cleaner than the XL is managing right now. So the H2D gets the printing for a while, and I'll see how it holds up on real parts.
+
+### Prusa XL
 
 | Spec | Detail |
 |---|---|
 | Nozzle | 0.4 mm |
 | Filament | Mostly PETG |
 
-FDM only; no resin printer in the shop.
+Everything printed for the pit so far came off this machine. It's likely due for a tune-up.
 
-**What it does in this build:**
+**What it has done in this build:**
 
 - Pot knobs (see [the printed dimmer knob](/posts/printed-dimmer-knob/))
 - The keyed shroud for the panel header
