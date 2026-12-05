@@ -20,7 +20,7 @@ photo: /img/seat-emer-brake-finished.jpg
   <figcaption>The 3D model, as revised after the fit mockup. <a href="/3d/seat-emer-brake/">Open it in 3D</a> to turn it around and pull the brake handle.</figcaption>
 </figure>
 
-<div class="note">Last updated 2026-12-03. <strong>The panel is complete</strong> and tested on the bench through the carrier PCB: the seat switch, the brake handle and the backlight all work in DCS (<a href="/posts/seat-emer-brake-panel-complete/">build post</a>). <strong>Not done yet:</strong> a little paint where light leaks at one edge, installing it in the console, and posting the acrylic and printed part files.</div>
+<div class="note">Last updated 2026-12-05. <strong>The panel is complete</strong> and tested on the bench through the carrier PCB: the seat switch, the brake handle and the backlight all work in DCS (<a href="/posts/seat-emer-brake-panel-complete/">build post</a>). The seat switch has a printed paddle cap and there is a QR plate under the box (<a href="/posts/seat-toggle-cap-and-qr-plate/">post</a>). <strong>Not done yet:</strong> a little paint where light leaks at one edge, installing it in the console, and posting the acrylic and printed part files.</div>
 
 ## At a glance
 
@@ -96,6 +96,7 @@ DcsBios::Switch2Pos emerBrake("EMER_BRAKE", SEAT_D(9), false, 10);      // pin 1
 - **The seat switch direction is the reverse of the DCS-BIOS description.** See the code notes above.
 - **A little light leaks** onto the plate under the bottom edge of the seat panel. Paint will fix it.
 - **The box's lid is held on with a small amount of hot glue,** so it can come off again.
+- **The toggle's paddle cap is hot-glued on** and is wider than the hole in the acrylic. It has to come off before the seat panel's layers can come off the toggle. I filed two small flats on the lever so the cap can't turn.
 - **The test sketch's backlight follows the sim.** In a cold, dark jet the legends are off until the sim's console lights have power.
 
 ## The shape
@@ -147,10 +148,12 @@ The first version of the model had the handle touching the AUX LTS panel's NVIS 
 - **Firmware:** [Seat_EMER_BRAKE_dcsbios.ino (v3)](/files/controller-box/Seat_EMER_BRAKE_dcsbios.ino) · [Carrier_socket_scan.ino](/files/controller-box/Carrier_socket_scan.ino) for checking which pin each control lands on and for switching the backlight on with no other sketch
 - The breakout PCB's milling file is with its [build post](/posts/seat-brake-breakout-pcb/).
 - The bench rig for the brake slider is with [its post](/posts/emer-brake-slider-bench-rig/).
-- The acrylic and printed part files aren't posted yet.
+- **Toggle cap:** [Seat toggle paddle cap v3, one half](/files/seat-emer-brake/seat-toggle-cap-v3-half.stl). Print two. Sized for my lever and for hot glue; see [its post](/posts/seat-toggle-cap-and-qr-plate/).
+- The acrylic and the other printed part files aren't posted yet.
 
 ## Build log
 
+- [Two small parts for the seat panel: a paddle cap for the toggle and a QR plate](/posts/seat-toggle-cap-and-qr-plate/) (2026-12-05)
 - [Seat adjust and emergency brake panel: finished and working in DCS](/posts/seat-emer-brake-panel-complete/) (2026-12-03)
 - [A small breakout PCB for the seat and brake panel, with all the spare copper milled away](/posts/seat-brake-breakout-pcb/) (2026-11-29)
 - [Emergency brake handle: the mockup fits, and a slider that snaps with magnets](/posts/emer-brake-slider-bench-rig/) (2026-11-27)

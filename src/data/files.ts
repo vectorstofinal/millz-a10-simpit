@@ -81,6 +81,8 @@ export const files: SiteFile[] = [
     desc: 'Slotted sled that holds a subminiature lever microswitch on two 2.35 mm pegs, 9.5 mm apart. No glue needed. Print flat, pegs up.' },
   { id: 'emer-brake-rig-handle', path: '/files/emer-brake-rig/emer-brake-handle-mockup-v7.stl', name: 'EMER BRAKE handle mockup v7.stl', kind: 'STL', group: 'Printed parts', origin: 'original',
     desc: 'Mockup brake handle on its 14.5 x 10 mm slide bar, with a pilot hole in the bar tip for the stop plate screw. Not the final handle. Print on its side, no supports.' },
+  { id: 'seat-toggle-cap-stl', path: '/files/seat-emer-brake/seat-toggle-cap-v3-half.stl', name: 'Seat toggle paddle cap v3 - half (print 2).stl', kind: 'STL', group: 'Printed parts', origin: 'original',
+    desc: 'One half of a ribbed two-piece paddle cap for a round bat-lever toggle (6 mm tip, 4 mm base, 17.5 mm long). Closed cap 12.5 x 15.5 x 10 mm. The socket is about 1 mm oversize in each half to leave room for hot glue. Print two, split face down, no supports, with a brim. Mine: 0.2 mm nozzle, 0.1 mm layers.' },
   { id: 'back-case-stl', path: '/files/aux-lts-back-case/aux-lts-back-case-v2.stl', name: 'AUX LTS back case v2.stl', kind: 'STL', group: 'Printed parts', origin: 'original', view3d: true,
     desc: 'Back case for the trimmed AUX LTS PCB. 28 mm clear inside, four screw columns on the standoffs (M3x8 replaces each M3x4 PCB screw), header opening, vents, 40 mm QR recess. Print floor-down, no supports.' },
   { id: 'back-case-scad', path: '/files/aux-lts-back-case/panel_back_case.scad', name: 'panel_back_case.scad', kind: 'OpenSCAD', group: 'Printed parts', origin: 'original',
