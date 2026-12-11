@@ -45,19 +45,19 @@ dt{color:var(--muted)} dd{margin:0;font-family:var(--mono);font-size:12px;font-v
 </style>
 </head>
 <body>
-<header><a href="/panels/intercom/" style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);text-decoration:none;flex-basis:100%">&larr; MILLZ A-10 SIMPIT · INTERCOM PANEL PAGE</a><h1>Intercom panel with its Mega cradle and back case</h1><p>The design model as of 2026-12-10. Panel layers, legends and nuts are drawn from the cut files; controls and electronics are stand-in shapes. The built panel has since changed: two strips in a wider slot, a cut-through window under the selector disc in place of the lit ring, and reshaped knobs.</p></header>
+<header><a href="/panels/intercom/" style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);text-decoration:none;flex-basis:100%">&larr; MILLZ A-10 SIMPIT · INTERCOM PANEL PAGE</a><h1>Intercom panel with its Mega cradle and back case</h1><p>The design model, updated 2026-12-11. Panel layers, legends and nuts are drawn from the cut files, and the knobs and dummy caps from their print files. Pots, switches and electronics are stand-in shapes.</p></header>
 <main>
   <div id="stage"><canvas id="c"></canvas><div id="msg">Loading the model</div><div id="hint">Drag to rotate. Scroll or pinch to zoom. Right-drag or two fingers to pan.</div></div>
   <aside>
     <section><h2>View</h2><div class="row"><button id="v-above">From above</button><button id="v-below">From below</button><button id="v-side">From the tail</button></div></section>
     <section><h2>How it goes together</h2><div class="row" id="steps"></div><p class="note" id="step-text" style="margin-top:8px">Pick a step to see which parts and screws it uses. Standoffs and spacers are brass, screws and nuts are silver.</p></section>
-    <section><h2>Backlight</h2><div class="row"><button id="glow" aria-pressed="false">Lights off, backlight on</button></div><p class="note" style="margin-top:8px">A rough estimate: each legend is lit by how far it is from the strip (half brightness at 20 mm). Real acrylic will differ.</p></section>
+    <section><h2>Backlight</h2><div class="row"><button id="glow" aria-pressed="false">Lights off, backlight on</button></div><p class="note" style="margin-top:8px">A rough estimate: each legend is lit by how far it is from the strip (half brightness at 12 mm). Real acrylic will differ.</p></section>
     <section><h2>Pull apart</h2><input id="explode" type="range" min="0" max="100" value="0" aria-label="Explode distance"><div class="val"><span id="explode-val">0</span> % exploded</div></section>
     <section><h2>Swing the cradle</h2><input id="swing" type="range" min="0" max="90" value="0" aria-label="Cradle swing angle"><div class="val"><span id="swing-val">0</span> degrees open (hide the case first)</div></section>
     <section><h2>Cut open</h2><div class="row"><button id="cut" aria-pressed="false">Remove the tail side of the case and panel</button></div></section>
     <section><h2>Parts</h2><div class="row" style="margin-bottom:8px"><button id="all-on">Show all</button><button id="inside-only">Electronics only</button></div><ul id="parts"></ul></section>
     <section><h2>Key sizes, mm</h2><dl>
-      <dt>Panel (BASE)</dt><dd>146.05 x 95.25</dd><dt>Case</dt><dd>122 x 91 x 124</dd><dt>Mega 2560 PCB</dt><dd>102 x 53</dd><dt>Dupont plug height</dt><dd>14</dd><dt>Mega tilt</dt><dd>20 deg</dd><dt>Push-pull pot</dt><dd>17 dia x 27</dd><dt>Selector depth</dt><dd>18</dd><dt>Standoffs</dt><dd>M3 20 + 12, four</dd><dt>Backlight strip</dt><dd>300 long, slot 1.85</dd><dt>Push-pull knob</dt><dd>11.4 dia x 12</dd></dl>
+      <dt>Panel (BASE)</dt><dd>146.05 x 95.25</dd><dt>Case</dt><dd>122 x 91 x 124</dd><dt>Mega 2560 PCB</dt><dd>102 x 53</dd><dt>Dupont plug height</dt><dd>14</dd><dt>Mega tilt</dt><dd>20 deg</dd><dt>Push-pull pot</dt><dd>17 dia x 27</dd><dt>Selector depth</dt><dd>18</dd><dt>Standoffs</dt><dd>M3 20 + 12, four</dd><dt>Backlight strip</dt><dd>2 x 300 long, slot 3.5</dd><dt>Push-pull knob</dt><dd>11.4 base, 13 cap, 14 tall</dd></dl>
       <p class="note" style="margin-top:8px">The adapter is not measured yet.</p></section>
   </aside>
 </main>
@@ -67,7 +67,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 THREE.ColorManagement.enabled = false;
 let PARTS = [];
-const CLIPPED = new Set(['case','base','middle','top','rails','legends','disc','disc_legends']);
+const CLIPPED = new Set(['case','base','middle','top','legends','disc','disc_legends']);
 const GLOW = {strip:0x66dd33, legends:0x88cc88, disc_legends:0x88cc88};
 const INSIDE = new Set(['mega','headers','shield','usb','adapter','cable','plugs','standoffs','mega_screws','mega_top_screws','spacers','hanger','cradle','sled_screws','latch_screws','pivot_screws','pivot_pins']);
 const msg = document.getElementById('msg'), canvas = document.getElementById('c'), stage = document.getElementById('stage');
@@ -119,13 +119,13 @@ function fail(t){ msg.textContent = t; msg.style.display = 'flex'; }
   document.getElementById('v-side').addEventListener('click', () => view(0,-480,70,50));
   view(-220,-340,360,55);
   const LAYERS = ['top','middle','base','disc','legends','disc_legends','strip','strip_lead','nuts'];
-  const PANEL = LAYERS.concat(['knobs','knob_lines','call','shafts','pots','selector']);
+  const PANEL = LAYERS.concat(['knobs','knob_lines','dummies','call','shafts','pots','selector']);
   const BENCH = PANEL.concat(['standoffs','so_screws','hanger','sled_screws','cradle','spacers','mega','headers','usb','shield','mega_screws','mega_top_screws','latch_screws','pivot_screws','pivot_pins','adapter','cable','plugs']);
   const STEPS = [
     {t:'Panel layers', show:PANEL.concat(['so_screws','screws']), ex:100, sw:0, v:[-150,-300,330,150],
-     text:'The three acrylic layers pulled apart, drawn from the cut files. BASE (black) carries every control and the standoff screws. MIDDLE (clear) has pockets for the nuts and screw heads and a 1.85 mm slot that holds 300 mm of backlight strip on edge (green). The strip is fed through a 5 mm hole in BASE just above the VOL pot, runs to the right below the lower pot row, up the right edge, back across between the two pot rows and down the left edge past HM. TOP carries the engraved legends. Untick TOP in the parts list to look straight down at the strip.'},
+     text:'The three acrylic layers pulled apart, drawn from the cut files. BASE (black) carries every control and the standoff screws. MIDDLE (clear) has pockets for the nuts and screw heads and a 3.5 mm slot that holds two 300 mm backlight strips on edge, back to back (green). The strips are fed through a hole in BASE just above the VOL pot, runs to the right below the lower pot row, up the right edge, back across between the two pot rows and down the left edge past HM. TOP carries the engraved legends and has an arc-shaped window cut through it under the selector disc. Untick TOP in the parts list to look straight down at the strips.'},
     {t:'Strip route', show:['middle','base','strip','strip_lead','nuts','so_screws','shafts'], ex:0, sw:0, v:[0,-40,420,128],
-     text:'Looking straight down with TOP removed: the strip (green) in its slot in MIDDLE, the nuts in their pockets and the four standoff screw heads. Tail is at the bottom of the screen, nose at the top.'},
+     text:'Looking straight down with TOP removed: the two strips (green) in their slot in MIDDLE, the nuts in their pockets and the four standoff screw heads. Tail is at the bottom of the screen, nose at the top.'},
     {t:'1 Standoffs', show:['base','middle','standoffs','so_screws'], ex:70, sw:0, v:[-200,-330,260,75],
      text:'Four M3 x 6 screws go in from the front, through BASE, into brass hex standoffs behind it. Each standoff is two male-female pieces from the kit screwed together, a 20 mm and a 12 mm, so it is 32 mm long and ends in a threaded stud. The heads sit in pockets in MIDDLE and are hidden once TOP goes on.'},
     {t:'2 Hanger beams', show:PANEL.concat(['standoffs','so_screws','hanger','sled_screws']), ex:0, sw:0, v:[200,-380,-120,75],

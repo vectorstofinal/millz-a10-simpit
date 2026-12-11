@@ -16,11 +16,11 @@ photo: /img/intercom-lit-two-strips.jpg
 </figure>
 
 <figure>
-  <a href="/3d/intercom/"><img src="/img/intercom-3d.png" alt="3D model of the Intercom panel: the black panel with its knobs, selector and CALL button on top of a blue-gray printed back case" width="726" height="762" /></a>
-  <figcaption>The whole unit as a 3D model. <a href="/3d/intercom/">Open it in 3D</a> to turn it around, step through how it goes together and swing the cradle open. The model is from before today's changes, so it still shows one strip and the first knob shapes.</figcaption>
+  <a href="/3d/intercom/"><img src="/img/intercom-3d.png" alt="3D model of the Intercom panel: the black panel with its knobs, selector and CALL button on top of a blue-gray printed back case" width="799" height="806" /></a>
+  <figcaption>The whole unit as a 3D model. <a href="/3d/intercom/">Open it in 3D</a> to turn it around, step through how it goes together and swing the cradle open.</figcaption>
 </figure>
 
-<div class="note">Last updated 2026-12-11. <strong>Done:</strong> all three acrylic layers cut, backlight working (<a href="/posts/intercom-panel-backlight-and-knobs/">build post</a>), hanger beams and Mega cradle printed, nine plain small knobs printed. <strong>Not done yet:</strong> final knobs, wiring, the back case, edge paint, the sketch, and any test in DCS. Nothing on this page has been tried in the sim. Files will be posted once the parts have been fitted.</div>
+<div class="note">Last updated 2026-12-11. <strong>Done:</strong> all three acrylic layers cut, backlight working (<a href="/posts/intercom-panel-backlight-and-knobs/">build post</a>), hanger beams and Mega cradle printed, selector knob, dummy caps and nine plain small knobs printed. <strong>Not done yet:</strong> the final small knobs and VOL knob, wiring, the back case, edge paint, the sketch, and any test in DCS. Nothing on this page has been tried in the sim. Files will be posted once the parts have been fitted.</div>
 
 ## At a glance
 
@@ -44,7 +44,7 @@ photo: /img/intercom-lit-two-strips.jpg
 | HM | Push-pull pot, switch only | `INT_HM` | Only the switch is used |
 | VOL | Plain 10K pot | `INT_VOL` | |
 | Selector | Lorlin CK1049 rotary, stop washer set to 5 positions | `INT_MODE` | Positions INT, FM, VHF, HF and one unlabeled, 30° apart |
-| CALL | MS25089 pushbutton | `INT_CALL` | |
+| CALL | MS25089 pushbutton | `INT_CALL` | All black |
 
 Control names are from the DCS-BIOS A-10C module. Header pins will go here once the panel is wired.
 
@@ -104,9 +104,9 @@ Why two strips, and how the slot and the window were cut into parts that were al
 | Knob | Size | Fit | State |
 |---|---|---|---|
 | Nine small knobs | 11.4 mm at the panel, 13 mm cap, 14 tall, hourglass. AIM has less waist | Friction fit, 6.40 mm bore on the 6.33 mm shaft tip. No set screw | Drawn. A first set of plain cylinders with the same bore is printed and fits |
-| Selector | Off-center bar, 13.5 mm wide, 16 tall, tail flush with the disc edge | 5.95 mm bore on the 5.8 mm plastic shaft, M3 x 6 set screw from the nose end. Glued to the legend disc | First print in progress |
+| Selector | Off-center bar, 13.5 mm wide, 16 tall, tail flush with the disc edge | 5.95 mm bore on the 5.8 mm plastic shaft, M3 x 6 set screw from the nose end. Glued to the legend disc | Printed, being painted |
 | VOL | 17 x 14 mm | Keyed bore, as on my [dimmer knob](/posts/printed-dimmer-knob/) | Drawn |
-| Dummy caps x2 | 18 mm flange, 6.6 tall, four wings | Glued to the face beside the selector | Drawn |
+| Dummy caps x2 | 18 mm flange, 6.6 tall, four wings | Glued to the face beside the selector | Printed, being painted |
 
 The small knobs are printed black with a white index line printed in. With a pot at minimum the line points to 7 o'clock.
 

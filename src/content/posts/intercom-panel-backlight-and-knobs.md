@@ -7,7 +7,7 @@ hero: /img/intercom-lit-two-strips.jpg
 heroAlt: "The Intercom panel lit green in a dark room, with every legend glowing"
 ---
 
-<div class="bottom-line">The Intercom panel's three acrylic layers are cut and the backlight is done. One LED strip in a loop lit only the legends on the side its face pointed at, so the slot now holds two strips back to back, drawing 0.253 A at 12 V. The rotating selector disc was dark until I cut a window through the top layer underneath it. Both fixes were cut into parts that were already finished and painted, by dropping them back into a pocket cut in a piece of scrap fixed to the laser bed. The knobs are drawn from the sim and partly printed. Wiring comes next.</div>
+<div class="bottom-line">The Intercom panel's three acrylic layers are cut and the backlight is done. One LED strip in a loop lit only the legends on the side its face pointed at, so the slot now holds two strips back to back, drawing 0.253 A at 12 V. The rotating selector disc was dark until I cut a window through the top layer underneath it. Both fixes were cut into parts that were already finished and painted, by dropping them back into a pocket cut in a piece of scrap fixed to the laser bed. The knobs are drawn from the sim and about half of them are printed. Wiring comes next.</div>
 
 <figure>
   <img src="/img/intercom-lit-two-strips.jpg" alt="The Intercom panel lying on a blue work mat in a dark room. All the legends glow green: INT, FM, VHF and UHF along the top row, AIM, IFF, ILS and TCN on the second row, HM at the left, VOL and CALL at the bottom, INTER written vertically at both ends, and INT, FM, VHF, HF around the edge of a round disc at the bottom center. Several holes are still empty and glow at their edges." width="1600" height="1054" />
@@ -134,14 +134,14 @@ I printed a first set as plain cylinders with a white line printed into the top.
   <figcaption>The redrawn small knobs: standard, the straighter AIM one, and the cap with its index line.</figcaption>
 </figure>
 
-**The selector knob** took four versions, and each one was me noticing something else in the screenshots. The handle isn't centered on the shaft. It has a short nose on the HF side and a long tail on the other, and the tail ends exactly at the edge of the legend disc, following its curve. The sides are vertical, and the two long top edges have a square notch cut out of them, not a chamfer. It is 13.5 mm wide and 16 mm tall, printed in one piece with a flat bottom that glues straight onto the legend disc, and an M3 set screw goes in from the nose end onto the switch's plastic shaft. The first one is on the printer as I write this.
+**The selector knob** took four versions, and each one was me noticing something else in the screenshots. The handle isn't centered on the shaft. It has a short nose on the HF side and a long tail on the other, and the tail ends exactly at the edge of the legend disc, following its curve. The sides are vertical, and the two long top edges have a square notch cut out of them, not a chamfer. It is 13.5 mm wide and 16 mm tall, printed in one piece with a flat bottom that glues straight onto the legend disc, and an M3 set screw goes in from the nose end onto the switch's plastic shaft. It printed well on the first try, and it is getting a coat of paint to hide the layer lines.
 
 <figure>
   <img src="/img/intercom-selector-knob-v4.png" alt="Three renders of the selector knob: a three-quarter view of a tall bar handle with a notch along each top edge, standing on a low round boss; a side view; and a view from above showing that the handle is off center, with a long tail on one side of the boss" loading="lazy" width="1440" height="552" />
   <figcaption>Selector knob, version four. The long tail points away from HF.</figcaption>
 </figure>
 
-**Two dummy caps.** On either side of the selector, the panel in the sim has two small black caps with four little wings on them. They don't do anything, so mine are glue-on prints: an 18 mm flange, a short vertical lip, then a cone up to a flat top with the four wings.
+**Two dummy caps.** On either side of the selector, the panel in the sim has two small black caps with four little wings on them. They don't do anything, so mine are glue-on prints: an 18 mm flange, a short vertical lip, then a cone up to a flat top with the four wings. Those are printed too, and being painted along with the selector knob.
 
 <figure>
   <img src="/img/intercom-dummy-cap-v2.png" alt="Three renders of a small round cap: a flange, a short vertical lip, and a cone rising to a flat top with four small wings spaced evenly around it" loading="lazy" width="1170" height="405" />
@@ -157,8 +157,8 @@ All the sizes on these come from scaling screenshots against things I know, like
 This panel has more inputs than one socket on my [carrier PCB](/controller-box/mega-carrier/) can take, so it gets an Arduino Mega of its own. The Mega hangs from the back of the panel on a printed cradle, tilted 20 degrees, and the cradle is hinged at one end so it swings down to get at the plugs. Everything is carried by the panel. The back case will just be a cover with nothing mounted in it, and the whole panel lifts out of the console as one piece.
 
 <figure>
-  <a href="/3d/intercom/"><img src="/img/intercom-3d.png" alt="3D model of the Intercom panel: the black panel with its knobs, selector and CALL button on top of a blue-gray printed back case" loading="lazy" width="726" height="762" /></a>
-  <figcaption>The whole unit as a 3D model. <a href="/3d/intercom/">Open it in 3D</a> to turn it around, step through how it goes together and swing the cradle open. The model is from before today's changes, so it still shows one strip and the first knob shapes.</figcaption>
+  <a href="/3d/intercom/"><img src="/img/intercom-3d.png" alt="3D model of the Intercom panel: the black panel with its knobs, selector and CALL button on top of a blue-gray printed back case" loading="lazy" width="799" height="806" /></a>
+  <figcaption>The whole unit as a 3D model. <a href="/3d/intercom/">Open it in 3D</a> to turn it around, step through how it goes together and swing the cradle open.</figcaption>
 </figure>
 
 <figure>
@@ -174,7 +174,7 @@ No shield and no PCB on this one. Each control gets leads with male Dupont pins 
 
 - Base, middle and top layers: cut. Backlight: done.
 - Still to paint: the top layer's edges, and wherever light leaks once the hardware is in. I'm leaving that for the very end.
-- Nine plain small knobs printed. The hourglass set, the VOL knob and the dummy caps are drawn and not printed. The selector knob is printing.
+- Selector knob and both dummy caps: printed, being painted. Nine plain small knobs printed; the hourglass set and the VOL knob are drawn and not printed.
 - Wiring: starting now.
 - Back case: waiting on a right-angle USB-C adapter so I can check the cable exit against the real thing.
 - No sketch yet.
