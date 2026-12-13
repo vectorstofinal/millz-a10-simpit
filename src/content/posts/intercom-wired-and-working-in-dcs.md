@@ -8,7 +8,7 @@ hero: /img/intercom-stacked-wired.jpg
 heroAlt: "The Intercom panel assembled on the bench, plugged in by USB"
 ---
 
-<div class="bottom-line">The Intercom panel works in DCS. Every control is wired with plug-in leads straight into the headers of its own Arduino Mega, with no PCB and no shield. A plain test sketch proved all of the wiring first, so when the DCS-BIOS sketch went on, everything worked on the first run except the master volume, which turned backwards and took a one-line fix. The three acrylic layers are fastened together. What's left is mechanical: knobs, the back case and edge paint.</div>
+<div class="bottom-line">The Intercom panel works in DCS. Every control is wired with plug-in leads straight into the headers of its own Arduino Mega, with no PCB and no shield. A plain test sketch proved all of the wiring first, so when the DCS-BIOS sketch went on, everything worked on the first run except the master volume, which turned backwards and took a one-line fix. The three acrylic layers are fastened together. What's left is mechanical: knobs, the back case and edge paint. (The knobs went on later the same day; photo at the end.)</div>
 
 <figure>
   <img src="/img/intercom-stacked-wired.jpg" alt="The Intercom panel on a wooden bench, all three layers fastened together, with white legends on a black face. Bare metal pot shafts stick up at INT, FM, VHF, UHF, IFF, ILS, TCN and HM. The AIM position has a black printed knob with a white line. The selector disc with INT, FM, VHF and HF is in place with a bare shaft in its center, and the CALL button is fitted and all black. A braided USB cable runs from under the panel. A red printed nut driver and loose washers lie on the bench behind it." width="1600" height="1530" />
@@ -110,12 +110,20 @@ Both sketches are below. The test sketch is specific to this panel's pins, but t
 
 ## Where it stands
 
+Updated the same afternoon, after the knobs went on:
+
+<figure>
+  <img src="/img/intercom-knobs-fitted.jpg" alt="The Intercom panel on the bench with every knob fitted: nine small black hourglass knobs with white index lines, a larger VOL knob, the bar-shaped selector knob on its legend disc, a winged dummy cap on each side of the selector, and the all-black CALL button. The panel sits on a clear printed back case with a braided USB cable coming out of its end." loading="lazy" width="1600" height="1190" />
+  <figcaption>Every knob on, a few hours later.</figcaption>
+</figure>
+
 - All controls: wired, tested and working in DCS.
 - Acrylic layers: fastened together.
-- Selector knob: printed. The switch's shaft still has to be cut to length before the knob goes on.
-- Small knobs: the first of the hourglass ones is on AIM. VOL knob still to print.
+- Selector knob: on. I sawed the switch's plastic shaft off 14 mm above the panel face with a fine saw, and the knob and its legend disc went on as one glued piece.
+- Small knobs: all nine hourglass knobs are on, and the two dummy caps beside the selector.
+- VOL knob: on, but loose on its shaft. A tighter one is next.
 - Backlight: working from a bench supply. The pigtail jack still to make up.
-- Back case: still waiting on a right-angle USB-C adapter.
+- Back case: a first one is printed, in clear.
 - Edge paint: last.
 
 The [panel page](/panels/intercom/) now has the full pin list, wire colors and the code.

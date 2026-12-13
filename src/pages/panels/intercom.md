@@ -2,13 +2,18 @@
 layout: ../../layouts/Page.astro
 title: Intercom panel
 eyebrow: Panel reference · Left console
-lede: Eight pull-to-un-mute volume knobs, HM, master volume, the rotary selector with its turning legend disc, and the CALL button. Wired and working in DCS; knobs and back case still to finish.
+lede: Eight pull-to-un-mute volume knobs, HM, master volume, the rotary selector with its turning legend disc, and the CALL button. Wired and working in DCS, with all of its printed knobs on.
 description: Intercom panel for the Millz A-10C sim cockpit. Layers, measured hole sizes, the two-strip backlight, printed knobs, the hinged Arduino Mega cradle and the DCS-BIOS control names.
 console: Left console
-status: Working in DCS on the bench. Knobs, back case and edge paint still to do.
+status: Working in DCS on the bench with all knobs fitted. Backlight pigtail and edge paint still to do.
 summary: Nine push-pull pots, a volume pot, a five-position rotary with a rotating legend disc and a CALL button. Lit by two green LED strips back to back. Has its own Arduino Mega on a hinged cradle.
-photo: /img/intercom-stacked-wired.jpg
+photo: /img/intercom-knobs-fitted.jpg
 ---
+
+<figure>
+  <img src="/img/intercom-knobs-fitted.jpg" alt="The Intercom panel on the bench with every knob fitted: nine small black hourglass knobs with white index lines on INT, FM, VHF, UHF, AIM, IFF, ILS, TCN and HM, a larger VOL knob, the bar-shaped selector knob on its legend disc under the white tick, a winged dummy cap on each side of the selector, and the all-black CALL button. The panel sits on a clear printed back case with a braided USB cable coming out of its end." width="1600" height="1190" />
+  <figcaption>All knobs on, 2026-12-13. The clear part underneath is the printed back case.</figcaption>
+</figure>
 
 <figure>
   <img src="/img/intercom-lit-two-strips.jpg" alt="The Intercom panel lit green in a dark room: INT, FM, VHF and UHF along the top row, AIM, IFF, ILS and TCN on the second row, HM at the left, VOL and CALL at the bottom, INTER vertically at both ends, and INT, FM, VHF, HF around the selector disc" width="1600" height="1054" />
@@ -20,7 +25,7 @@ photo: /img/intercom-stacked-wired.jpg
   <figcaption>The whole unit as a 3D model. <a href="/3d/intercom/">Open it in 3D</a> to turn it around, step through how it goes together and swing the cradle open.</figcaption>
 </figure>
 
-<div class="note">Last updated 2026-12-13. <strong>Done:</strong> all three acrylic layers cut and fastened together, backlight working, every control wired and <strong>working in DCS</strong> (<a href="/posts/intercom-wired-and-working-in-dcs/">build post</a>). <strong>Not done yet:</strong> the selector shaft cut and its knob fitted, the rest of the small knobs and the VOL knob, the backlight pigtail, the back case, edge paint. Sketch v1.0 was the one tested in DCS; v1.1 only flips the VOL direction and has not been re-run yet.</div>
+<div class="note">Last updated 2026-12-13. <strong>Done:</strong> all three acrylic layers cut and fastened together, backlight working, every control wired and <strong>working in DCS</strong> (<a href="/posts/intercom-wired-and-working-in-dcs/">build post</a>), the selector shaft cut and every knob and dummy cap fitted, a first back case printed. <strong>Not done yet:</strong> a tighter VOL knob, the backlight pigtail, edge paint. Sketch v1.0 was the one tested in DCS; v1.1 only flips the VOL direction and has not been re-run yet.</div>
 
 ## At a glance
 
@@ -197,10 +202,10 @@ Why two strips, and how the slot and the window were cut into parts that were al
 
 | Knob | Size | Fit | State |
 |---|---|---|---|
-| Nine small knobs | 11.4 mm at the panel, 13 mm cap, 14 tall, hourglass. AIM has less waist | Friction fit, 6.40 mm bore on the 6.33 mm shaft tip. No set screw | The first one is printed and on AIM. A first set of plain cylinders with the same bore is printed and fits |
-| Selector | Off-center bar, 13.5 mm wide, 16 tall, tail flush with the disc edge | 5.95 mm bore on the 5.8 mm plastic shaft, M3 x 6 set screw from the nose end. Glued to the legend disc | Printed, being painted |
-| VOL | 17 x 14 mm | Keyed bore, as on my [dimmer knob](/posts/printed-dimmer-knob/) | Drawn |
-| Dummy caps x2 | 18 mm flange, 6.6 tall, four wings | Glued to the face beside the selector | Printed, being painted |
+| Nine small knobs | 11.4 mm at the panel, 13 mm cap, 14 tall, hourglass. AIM has less waist | Friction fit, 6.40 mm bore on the 6.33 mm shaft tip. No set screw | All nine fitted |
+| Selector | Off-center bar, 13.5 mm wide, 16 tall, tail flush with the disc edge | 5.95 mm bore on the 5.8 mm plastic shaft, M3 x 6 set screw from the nose end. Glued to the legend disc | Fitted. The switch's plastic shaft was sawn off 14 mm above the panel face first |
+| VOL | 17 x 14 mm | Keyed bore, as on my [dimmer knob](/posts/printed-dimmer-knob/) | Fitted, but the 6.15 mm bore is loose on the 6.0 mm knurled shaft. A 6.05 mm one is next |
+| Dummy caps x2 | 18 mm flange, 6.6 tall, four wings | Glued to the face beside the selector | Fitted |
 
 The small knobs are printed black with a white index line printed in. With a pot at minimum the line points to 7 o'clock.
 
@@ -215,7 +220,7 @@ The small knobs are printed black with a white index line printed in. With a pot
 - The cradle holds a full-size Arduino Mega 2560 tilted 20°, USB end down. It is hinged at the other end and held shut by two latch screws.
 - Each control has leads with male Dupont pins that plug into the Mega's own headers. 5 V and ground go to two socket strips on the hanger beams.
 - **Build order:** standoff posts, then all the pots, then the beams, then the cradle. The beams sit over both rows of pots, so a pot can't go in or come out with its beam in place.
-- The back case is a cover only, with nothing mounted in it. Not printed yet.
+- The back case is a cover only, with nothing mounted in it. The first one is printed in clear, with a wide opening at the USB end for the cable and the backlight lead.
 
 ## Taking it apart
 
