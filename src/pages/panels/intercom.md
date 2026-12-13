@@ -2,12 +2,12 @@
 layout: ../../layouts/Page.astro
 title: Intercom panel
 eyebrow: Panel reference · Left console
-lede: Eight pull-to-un-mute volume knobs, HM, master volume, the rotary selector with its turning legend disc, and the CALL button. Cut and lit; knobs and wiring in progress.
+lede: Eight pull-to-un-mute volume knobs, HM, master volume, the rotary selector with its turning legend disc, and the CALL button. Wired and working in DCS; knobs and back case still to finish.
 description: Intercom panel for the Millz A-10C sim cockpit. Layers, measured hole sizes, the two-strip backlight, printed knobs, the hinged Arduino Mega cradle and the DCS-BIOS control names.
 console: Left console
-status: In progress. Acrylic cut and backlight working; knobs partly printed; not wired yet.
+status: Working in DCS on the bench. Knobs, back case and edge paint still to do.
 summary: Nine push-pull pots, a volume pot, a five-position rotary with a rotating legend disc and a CALL button. Lit by two green LED strips back to back. Has its own Arduino Mega on a hinged cradle.
-photo: /img/intercom-lit-two-strips.jpg
+photo: /img/intercom-stacked-wired.jpg
 ---
 
 <figure>
@@ -20,7 +20,7 @@ photo: /img/intercom-lit-two-strips.jpg
   <figcaption>The whole unit as a 3D model. <a href="/3d/intercom/">Open it in 3D</a> to turn it around, step through how it goes together and swing the cradle open.</figcaption>
 </figure>
 
-<div class="note">Last updated 2026-12-11. <strong>Done:</strong> all three acrylic layers cut, backlight working (<a href="/posts/intercom-panel-backlight-and-knobs/">build post</a>), hanger beams and Mega cradle printed, selector knob, dummy caps and nine plain small knobs printed. <strong>Not done yet:</strong> the final small knobs and VOL knob, wiring, the back case, edge paint, the sketch, and any test in DCS. Nothing on this page has been tried in the sim. Files will be posted once the parts have been fitted.</div>
+<div class="note">Last updated 2026-12-13. <strong>Done:</strong> all three acrylic layers cut and fastened together, backlight working, every control wired and <strong>working in DCS</strong> (<a href="/posts/intercom-wired-and-working-in-dcs/">build post</a>). <strong>Not done yet:</strong> the selector shaft cut and its knob fitted, the rest of the small knobs and the VOL knob, the backlight pigtail, the back case, edge paint. Sketch v1.0 was the one tested in DCS; v1.1 only flips the VOL direction and has not been re-run yet.</div>
 
 ## At a glance
 
@@ -31,24 +31,118 @@ photo: /img/intercom-lit-two-strips.jpg
 | Design | [The Warthog Project](https://thewarthogproject.com) Intercom drawing, with my changes listed below |
 | Backlight | Two 300 mm green COB LED strips back to back in one slot, 12 V. **0.253 A total** |
 | Controller | Its own Arduino Mega 2560, hanging from the panel on a hinged printed cradle. No shield, no PCB |
-| Connection | USB to the PC. How the 12 V backlight feed gets to it isn't settled yet |
+| Connection | USB to the PC for the controls. A separate two-wire barrel jack on a pigtail for the dimmed 12 V backlight feed |
 | 3D model | [Interactive model](/3d/intercom/) |
-| Status | In progress. Not wired, not tested in DCS |
+| Firmware | DCS-BIOS on the panel's own Mega ([sketch, v1.1](/files/intercom/intercom_dcsbios.ino)) |
+| Status | Working in DCS on the bench |
 
 ## Controls
 
-| Control | Part | DCS-BIOS | Notes |
-|---|---|---|---|
-| INT, FM, VHF, UHF, AIM, IFF, ILS, TCN volume | Push-pull pot (Alpha, six-lug switch on the back) | `INT_INT_VOL`, `INT_FM_VOL`, `INT_VHF_VOL`, `INT_UHF_VOL`, `INT_AIM_VOL`, `INT_IFF_VOL`, `INT_ILS_VOL`, `INT_TCN_VOL` | Pot wiper to an analog pin |
-| The same eight, pulled out | The switch on the same pot | `INT_INT_UNMUTE`, `INT_FM_UNMUTE`, `INT_VHF_UNMUTE`, `INT_UHF_UNMUTE`, `INT_AIM_UNMUTE`, `INT_IFF_UNMUTE`, `INT_ILS_UNMUTE`, `INT_TCN_UNMUTE` | Pull travel 3.7 mm |
-| HM | Push-pull pot, switch only | `INT_HM` | Only the switch is used |
-| VOL | Plain 10K pot | `INT_VOL` | |
-| Selector | Lorlin CK1049 rotary, stop washer set to 5 positions | `INT_MODE` | Positions INT, FM, VHF, HF and one unlabeled, 30° apart |
-| CALL | MS25089 pushbutton | `INT_CALL` | All black |
+| Control | Part | Mega pin | DCS-BIOS | Notes |
+|---|---|---|---|---|
+| INT volume / pull | Push-pull pot | A0 / 22 | `INT_INT_VOL` / `INT_INT_UNMUTE` | |
+| FM volume / pull | Push-pull pot | A1 / 23 | `INT_FM_VOL` / `INT_FM_UNMUTE` | |
+| VHF volume / pull | Push-pull pot | A2 / 24 | `INT_VHF_VOL` / `INT_VHF_UNMUTE` | |
+| UHF volume / pull | Push-pull pot | A3 / 25 | `INT_UHF_VOL` / `INT_UHF_UNMUTE` | |
+| AIM volume / pull | Push-pull pot | A4 / 26 | `INT_AIM_VOL` / `INT_AIM_UNMUTE` | |
+| IFF volume / pull | Push-pull pot | A5 / 27 | `INT_IFF_VOL` / `INT_IFF_UNMUTE` | |
+| ILS volume / pull | Push-pull pot | A6 / 28 | `INT_ILS_VOL` / `INT_ILS_UNMUTE` | |
+| TCN volume / pull | Push-pull pot | A7 / 29 | `INT_TCN_VOL` / `INT_TCN_UNMUTE` | |
+| HM | Push-pull pot, switch only | (A8) / 30 | `INT_HM` | The sim has no HM volume. The wiper is wired to A8 but not used |
+| VOL | Plain 10K pot | A9 | `INT_VOL` | Wired the other way round from the push-pull pots, so not reversed in the sketch |
+| Selector | Lorlin CK1049 rotary, stop washer set to 5 positions | 34, 36, 38, 40, 42 | `INT_MODE` | INT, FM, VHF, HF and one unlabeled position, 30° apart |
+| CALL | MS25089 pushbutton, all black | 50 | `INT_CALL` | |
 
-Control names are from the DCS-BIOS A-10C module. Header pins will go here once the panel is wired.
+Control names are from the DCS-BIOS A-10C module. All of these were tried in DCS on 2026-12-13.
 
-**Pull switch wiring.** On the back of each push-pull pot there are two rows of three switch lugs. In each row the middle lug is the common. The lug at the higher end connects when the knob is pulled out, and the lower one when it is pushed in. I use one row only: middle to ground, higher lug to the digital pin, so with the pin's pull-up on it reads low when the knob is pulled.
+The push-pull pots are Alpha pots with a six-lug switch on the back; pull travel is 3.7 mm.
+
+## Wiring
+
+There is no PCB and no shield. Every lead ends in a male Dupont pin that plugs into the Mega's own header sockets, so any control can be unplugged and removed without desoldering.
+
+**Power and ground** don't go to the Mega lead by lead. Two socket strips, one for 5 V and one for ground, are glued to the hanger beams. Every control's red and black leads plug into those, and one lead from each strip goes to the Mega. On the Mega's double-row end header, the pair of pins beside 22 and 23 is 5 V and the pair past 52 and 53 is ground.
+
+**Each push-pull pot** has four leads: red from one outer pot lug to 5 V, black from the other outer lug to ground with a short jumper on to the switch's middle lug, the wiper from the middle pot lug, and one switch lead.
+
+**The pull switch.** On the back of each push-pull pot there are two rows of three switch lugs. In each row the middle lug is the common. The lug at the higher end connects when the knob is pulled out, and the lower one when it is pushed in. I use one row only: middle to ground, higher lug to the digital pin, so with the pin's pull-up on it reads low when the knob is pulled.
+
+**Selector:** the inner lug is the common and goes to ground. The five outer lugs for positions 1 to 5, counted from fully counterclockwise, go to pins 34 to 42.
+
+**CALL:** one lug to ground, the other to pin 50.
+
+Wire colors, as built:
+
+| Control | Wiper | Switch |
+|---|---|---|
+| INT | White | Purple |
+| FM | Orange | Yellow |
+| VHF | Green | Blue |
+| UHF | Purple | Green |
+| AIM | Gray | Purple |
+| IFF | Yellow | Green |
+| ILS | Gray | Purple |
+| TCN | Gray | Purple |
+| HM | Yellow | Green |
+| VOL | Blue | |
+| Selector, position 1 (INT) | | Yellow |
+| Selector, position 2 (FM) | | Orange |
+| Selector, position 3 (VHF) | | White |
+| Selector, position 4 (HF) | | Red |
+| Selector, position 5 (unlabeled) | | Red / black |
+| CALL | | Orange |
+
+The same list as a one-page sheet to print, one line per lead with its Mega pin, color and a "tested" box: [intercom-pin-table.pdf](/files/intercom/intercom-pin-table.pdf).
+
+<figure>
+  <a href="/files/intercom/intercom-pin-table.pdf"><img src="/img/intercom-pin-table.png" alt="The printable pin table: 25 rows, one for each signal lead, listing the control, which lug the lead comes from, its Mega pin, its wire color and an empty Tested box" loading="lazy" width="850" height="1100" /></a>
+  <figcaption>The pin table as wired and tested on 2026-12-13. Click for the PDF.</figcaption>
+</figure>
+
+**Backlight:** the two strips are joined in parallel and end in a barrel jack on a pigtail, center positive. It takes dimmed 12 V from the console's controller box and has no connection to the Mega. The same plug fits the Mega's own power jack, so the pigtail is labeled.
+
+## DCS-BIOS code
+
+```cpp
+// Intercom panel on its own Mega 2560. DCS-BIOS Arduino library, A-10C module.
+#define DCSBIOS_IRQ_SERIAL
+#include "DcsBios.h"
+
+const bool POT_REVERSE = true;    // the push-pull pots read high at the counterclockwise end
+
+DcsBios::Potentiometer intIntVol("INT_INT_VOL", A0, POT_REVERSE);
+DcsBios::Potentiometer intFmVol ("INT_FM_VOL",  A1, POT_REVERSE);
+DcsBios::Potentiometer intVhfVol("INT_VHF_VOL", A2, POT_REVERSE);
+DcsBios::Potentiometer intUhfVol("INT_UHF_VOL", A3, POT_REVERSE);
+DcsBios::Potentiometer intAimVol("INT_AIM_VOL", A4, POT_REVERSE);
+DcsBios::Potentiometer intIffVol("INT_IFF_VOL", A5, POT_REVERSE);
+DcsBios::Potentiometer intIlsVol("INT_ILS_VOL", A6, POT_REVERSE);
+DcsBios::Potentiometer intTcnVol("INT_TCN_VOL", A7, POT_REVERSE);
+DcsBios::Potentiometer intVol   ("INT_VOL",     A9, false);      // VOL is wired the other way round
+
+DcsBios::Switch2Pos intIntUnmute("INT_INT_UNMUTE", 22);
+DcsBios::Switch2Pos intFmUnmute ("INT_FM_UNMUTE",  23);
+DcsBios::Switch2Pos intVhfUnmute("INT_VHF_UNMUTE", 24);
+DcsBios::Switch2Pos intUhfUnmute("INT_UHF_UNMUTE", 25);
+DcsBios::Switch2Pos intAimUnmute("INT_AIM_UNMUTE", 26);
+DcsBios::Switch2Pos intIffUnmute("INT_IFF_UNMUTE", 27);
+DcsBios::Switch2Pos intIlsUnmute("INT_ILS_UNMUTE", 28);
+DcsBios::Switch2Pos intTcnUnmute("INT_TCN_UNMUTE", 29);
+DcsBios::Switch2Pos intHm       ("INT_HM",         30);
+
+const byte intModePins[5] = {34, 36, 38, 40, 42};
+DcsBios::SwitchMultiPos intMode("INT_MODE", intModePins, 5);
+
+DcsBios::Switch2Pos intCall("INT_CALL", 50);
+
+void setup() { DcsBios::setup(); }
+void loop()  { DcsBios::loop(); }
+```
+
+- Full sketch: [intercom_dcsbios.ino (v1.1)](/files/intercom/intercom_dcsbios.ino). v1.0 worked in DCS with VOL running backwards; v1.1 changes that one line.
+- **Between clicks the selector connects to nothing.** The multi-position switch code keeps the last position until a pin reads low again.
+- **The backlight isn't in this code.** It is dimmed by the console box.
+- For checking the wiring with no DCS involved: [intercom_wiring_test.ino (v1.5)](/files/intercom/intercom_wiring_test.ino), Serial Monitor at 115200 baud. It prints a line for every change on every control.
 
 ## What's in it
 
@@ -103,7 +197,7 @@ Why two strips, and how the slot and the window were cut into parts that were al
 
 | Knob | Size | Fit | State |
 |---|---|---|---|
-| Nine small knobs | 11.4 mm at the panel, 13 mm cap, 14 tall, hourglass. AIM has less waist | Friction fit, 6.40 mm bore on the 6.33 mm shaft tip. No set screw | Drawn. A first set of plain cylinders with the same bore is printed and fits |
+| Nine small knobs | 11.4 mm at the panel, 13 mm cap, 14 tall, hourglass. AIM has less waist | Friction fit, 6.40 mm bore on the 6.33 mm shaft tip. No set screw | The first one is printed and on AIM. A first set of plain cylinders with the same bore is printed and fits |
 | Selector | Off-center bar, 13.5 mm wide, 16 tall, tail flush with the disc edge | 5.95 mm bore on the 5.8 mm plastic shaft, M3 x 6 set screw from the nose end. Glued to the legend disc | Printed, being painted |
 | VOL | 17 x 14 mm | Keyed bore, as on my [dimmer knob](/posts/printed-dimmer-knob/) | Drawn |
 | Dummy caps x2 | 18 mm flange, 6.6 tall, four wings | Glued to the face beside the selector | Printed, being painted |
@@ -119,17 +213,19 @@ The small knobs are printed black with a white index line printed in. With a pot
 
 - Everything hangs from the panel. Four stacks of M3 brass standoffs on the base carry two printed hanger beams, and the Mega cradle hangs from the beams.
 - The cradle holds a full-size Arduino Mega 2560 tilted 20°, USB end down. It is hinged at the other end and held shut by two latch screws.
-- Each control has leads with male Dupont pins that plug into the Mega's own headers. 5 V and ground are chained from control to control on the panel.
+- Each control has leads with male Dupont pins that plug into the Mega's own headers. 5 V and ground go to two socket strips on the hanger beams.
+- **Build order:** standoff posts, then all the pots, then the beams, then the cradle. The beams sit over both rows of pots, so a pot can't go in or come out with its beam in place.
 - The back case is a cover only, with nothing mounted in it. Not printed yet.
 
 ## Taking it apart
 
-To be written once it has been together and apart a few times. What I know so far:
-
 - Undo the two latch screws and swing the cradle down to reach the plugs.
 - The selector knob is glued to the legend disc. Loosen its set screw and the two lift off together.
 - The small knobs pull straight off.
+- **The layers** are clamped by two M3 screws that go through all three, with nuts behind the base. Everything else only grips the base.
+- **The CALL button** threads into a nut that is captive in the middle layer. To take it out or put it in, unplug its two leads from the Mega end and turn the whole button by hand, letting the leads turn with it.
 - The strips come out of the slot from the circles at its ends.
+- **To change a pot:** take off the cradle and the hanger beam over that row first.
 
 ## Known quirks
 
@@ -137,12 +233,18 @@ To be written once it has been together and apart a few times. What I know so fa
 - **INT on the selector disc is a little dim at the last position.**
 - **Two strips in one slot are fiddly to seat.** They want to roll over each other. Press them in a little at a time.
 - **The small knobs are only a friction fit.** If one works loose, a dab of hot glue is the fix.
+- **The two stack-screw nuts are hard to reach** behind the base once the pots are in.
+- **HM turns but does nothing.** Only its pull switch is used.
+- **The backlight plug also fits the Mega's power jack.** Don't.
 
 ## Files
 
-Nothing posted yet. The cut files for the three layers and the disc, and the knob and cradle STLs, will go here once the parts have been fitted on the real panel.
+- **Wiring:** [intercom-pin-table.pdf](/files/intercom/intercom-pin-table.pdf), every signal lead with its Mega pin and wire color
+- **Firmware:** [intercom_dcsbios.ino (v1.1)](/files/intercom/intercom_dcsbios.ino) · [intercom_wiring_test.ino (v1.5)](/files/intercom/intercom_wiring_test.ino)
+- The cut files for the three layers and the disc, and the knob and cradle STLs, will go here once the last parts have been fitted.
 
 ## Build log
 
+- [Intercom panel: wired, stacked and working in DCS](/posts/intercom-wired-and-working-in-dcs/) (2026-12-13)
 - [Intercom panel: an LED strip only lights the side it faces](/posts/intercom-panel-backlight-and-knobs/) (2026-12-11)
 - Parts and the 30° selector step: [Ordering ahead](/posts/ordering-ahead-rotary-angles-and-knobs/)
