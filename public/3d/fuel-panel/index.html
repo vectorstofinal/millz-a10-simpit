@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel panel 3D · Millz A-10 SimPit</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{ /* layout: full-height bench view; 3D stage left, narrow control column right; stacks on phones */
+  --bg:#eef0ee; --stage:#dfe3e0; --panel:#f8f9f7; --ink:#1c2321; --muted:#5d6865; --line:#c9d0cc; --accent:#1f7a4d; --accent-ink:#ffffff;
+  --display:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#111614; --stage:#1a211e; --panel:#161c1a; --ink:#e6ece8; --muted:#93a09b; --line:#2c3632; --accent:#4fc487; --accent-ink:#0c1410; color-scheme:dark; } }
+:root[data-theme="dark"]{ --bg:#111614; --stage:#1a211e; --panel:#161c1a; --ink:#e6ece8; --muted:#93a09b; --line:#2c3632; --accent:#4fc487; --accent-ink:#0c1410; color-scheme:dark; }
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--display);font-size:14px;line-height:1.4;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:12px 16px;border-bottom:1px solid var(--line)}
+h1{font-size:17px;font-weight:600;margin:0;text-wrap:balance}
+header p{margin:0;color:var(--muted);font-size:13px}
+main{flex:1;min-height:0;display:flex}
+#stage{flex:1;min-width:0;position:relative;background:var(--stage)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#hint{position:absolute;left:16px;bottom:12px;color:var(--muted);font-size:12px;pointer-events:none}
+#msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted)}
+aside{width:290px;flex:none;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:18px}
+h2{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.val{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+li label{display:flex;align-items:center;gap:8px;padding:4px 4px;border-radius:5px;cursor:pointer}
+li label:hover{background:var(--stage)}
+li input{accent-color:var(--accent);margin:0}
+.sw{width:12px;height:12px;border-radius:3px;border:1px solid var(--line);flex:none}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:13px}
+dt{color:var(--muted)} dd{margin:0;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;text-align:right}
+.note{color:var(--muted);font-size:12px;margin:0}
+@media (max-width:720px){ main{flex-direction:column} #stage{flex:none;height:56%} aside{width:auto;flex:1;border-left:0;border-top:1px solid var(--line)} }
+</style>
+</head>
+<body>
+<header><a href="/panels/fuel/" style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);text-decoration:none;flex-basis:100%">&larr; MILLZ A-10 SIMPIT · FUEL PANEL PAGE</a><h1>Fuel panel: layers, light strips, connector perfboard and RCVR lever box</h1><p>The design model, draft 8, updated 2026-12-15. No acrylic is cut yet. Panel layers and legends are drawn from the cut files, and the RCVR lever box, the RCVR LT knob and the button cups from their print files. Switches, buttons and the perfboard are stand-in shapes. The lever box has <a href="/3d/rcvr-lever/" style="color:var(--accent)">its own model</a>.</p></header>
+<main>
+  <div id="stage"><canvas id="c"></canvas><div id="msg">Loading the model</div><div id="hint">Drag to rotate. Scroll or pinch to zoom. Right-drag or two fingers to pan.</div></div>
+  <aside>
+    <section><h2>View</h2><div class="row"><button id="v-above">From above</button><button id="v-below">From below</button><button id="v-seat">From the seat</button><button id="v-top">Straight down</button></div></section>
+    <section><h2>How it goes together</h2><div class="row" id="steps"></div><p class="note" id="step-text" style="margin-top:8px">Pick a step to see which parts and screws it uses. Standoffs are brass, screws and nuts are silver, and the printed lever box parts are blue, green and orange.</p></section>
+    <section><h2>Backlight</h2><div class="row"><button id="glow" aria-pressed="false">Lights off, backlight on</button></div><p class="note" style="margin-top:8px">A rough estimate: each legend is lit by how far it is from the lit face of the nearest strip (half brightness at 12 mm). Real acrylic will differ.</p></section>
+    <section><h2>Pull apart</h2><input id="explode" type="range" min="0" max="100" value="0" aria-label="Explode distance"><div class="val"><span id="explode-val">0</span> % exploded</div></section>
+    <section><h2>Swing the RCVR lever</h2><input id="slide" type="range" min="0" max="54" value="0" aria-label="RCVR lever position"><div class="val"><span id="slide-val">CLOSE</span></div></section>
+    <section><h2>Cut open</h2><div class="row"><button id="cut" aria-pressed="false">Remove everything aft of the upper FILL DISABLE buttons</button></div></section>
+    <section><h2>Parts</h2><div class="row" style="margin-bottom:8px"><button id="all-on">Show all</button><button id="inside-only">Behind the panel only</button></div><ul id="parts"></ul></section>
+    <section><h2>Key sizes, mm</h2><dl>
+      <dt>Panel (BASE)</dt><dd>146.05 x 180.98</dd><dt>Strips</dt><dd>400 + 575 + 75</dd><dt>Strip slot</dt><dd>1.85</dd><dt>Stack screws</dt><dd>M3 x 16, four</dd><dt>Perfboard standoffs</dt><dd>20 + 8, two</dd><dt>Perfboard behind BASE</dt><dd>28</dd><dt>Connector perfboard</dt><dd>50 x 70</dd><dt>Ribbon</dt><dd>26-pin, 2 x 13</dd><dt>Socket lines used</dt><dd>14 of 15</dd><dt>Backlight current</dt><dd>0.46 A of 1 A</dd><dt>Toggle depth</dt><dd>32</dd><dt>FILL DISABLE depth</dt><dd>19.5</dd><dt>RCVR housing</dt><dd>16.8 x 75.9 x 16</dd><dt>RCVR box depth</dt><dd>25.6</dd><dt>RCVR lever swing</dt><dd>54 deg, 33 at the paddle</dd></dl>
+      <p class="note" style="margin-top:8px">The perfboard follows my wiring plan (blue screw blocks, green plugs). Its wires are not drawn.</p></section>
+  </aside>
+</main>
+<script type="importmap">{"imports":{"three":"/3d/vendor/three.module.js","three/addons/":"/3d/vendor/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+THREE.ColorManagement.enabled = false;
+let PARTS = [];
+const CLIPPED = new Set(['base','middle','top','legends','board','strip_a','strip_b','strip_c']);
+const STRIPS = new Set(['strip_a','strip_b','strip_c']);
+const METAL = new Set(['standoffs','stack_screws','so_screw','board_nuts','toggle_metal','fd_buttons','linecheck','mount_screws','rcvr_screws','usb']);
+const FRONT = new Set(['top','legends','middle','strip_a','strip_b','strip_c','boots','knob','knob_line','fd_caps','stack_screws','mount_screws','rcvr_frame','rcvr_screws','rcvr_paddle']);
+const msg = document.getElementById('msg'), canvas = document.getElementById('c'), stage = document.getElementById('stage');
+function fail(t){ msg.textContent = t; msg.style.display = 'flex'; }
+(async function(){
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); } catch(e){ return fail('This browser could not start WebGL, so the 3D view is unavailable.'); }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.localClippingEnabled = true; renderer.useLegacyLights = true; renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 5, 4000); camera.up.set(0,0,1);
+  const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = .12; controls.target.set(0,0,-10);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x556060, .75); scene.add(hemi); const key = new THREE.DirectionalLight(0xffffff, .65); camera.add(key); key.position.set(-.4,.6,1); scene.add(camera);
+  try { const r = await fetch('mesh.json'); if (!r.ok) throw 0; PARTS = await r.json(); } catch(e){ return fail('The model file did not load. Reload the page to try again.'); }
+  const plane = new THREE.Plane(new THREE.Vector3(0,1,0), 22.6), meshes = {}, glowMats = {}, dayMats = {}, list = document.getElementById('parts');
+  for (const p of PARTS){
+    const g = new THREE.BufferGeometry(); const pos = new Float32Array(p.v.length); for (let i = 0; i < pos.length; i++) pos[i] = p.v[i] / 100; g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(p.f);
+    const col = new THREE.Color(p.color[0], p.color[1], p.color[2]);
+    const smooth = p.id === 'rcvr_paddle' || p.id === 'knob'; if (smooth) g.computeVertexNormals();
+    const m = new THREE.MeshStandardMaterial({color:col, flatShading:!smooth, metalness:METAL.has(p.id)?.55:.05, roughness:METAL.has(p.id)?.4:.75, side:THREE.DoubleSide});
+    if (p.id === 'middle'){ m.transparent = true; m.opacity = .38; m.depthWrite = false; }
+    if (STRIPS.has(p.id)){ m.emissive = new THREE.Color(0x66dd33); m.emissiveIntensity = .9; }
+    if (p.id === 'legends'){ m.emissive = new THREE.Color(0x88cc88); m.emissiveIntensity = .55; }
+    if (p.glow){ const gc = new Float32Array(p.glow.length * 3); for (let i = 0; i < p.glow.length; i++){ const b = Math.pow(p.glow[i] / 100, .8); gc[3*i] = .62*b; gc[3*i+1] = 1.0*b; gc[3*i+2] = .55*b; } g.setAttribute('color', new THREE.BufferAttribute(gc, 3)); glowMats[p.id] = new THREE.MeshBasicMaterial({vertexColors:true, side:THREE.DoubleSide}); dayMats[p.id] = m; }
+    const mesh = new THREE.Mesh(g, m); scene.add(mesh); meshes[p.id] = mesh;
+    const li = document.createElement('li'), lab = document.createElement('label'), cb = document.createElement('input'), sw = document.createElement('span'), tx = document.createElement('span');
+    cb.type = 'checkbox'; cb.checked = true; cb.id = 'part-' + p.id; cb.addEventListener('change', () => { mesh.visible = cb.checked; });
+    sw.className = 'sw'; sw.style.background = '#' + col.getHexString(); tx.textContent = p.label; lab.append(cb, sw, tx); li.append(lab); list.append(li);
+  }
+  msg.style.display = 'none';
+  const ex = document.getElementById('explode'), exv = document.getElementById('explode-val'), sl = document.getElementById('slide'), slv = document.getElementById('slide-val');
+  function place(){ const t = ex.value/100, a = +sl.value * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); for (const p of PARTS){ const m = meshes[p.id], e = Array.isArray(p.explode) ? p.explode : [0,0,p.explode], k = t * 1.3; if (p.slide){ const y = p.pivot[0], z = p.pivot[1]; m.rotation.x = a; m.position.x = e[0]*k; m.position.y = y - (y*c - z*s) + e[1]*k; m.position.z = z - (y*s + z*c) + e[2]*k; } else m.position.set(e[0]*k, e[1]*k, e[2]*k); } }
+  function setExplode(){ exv.textContent = ex.value; place(); }
+  ex.addEventListener('input', setExplode);
+    function setSlide(){ const d = +sl.value; slv.textContent = d === 0 ? 'CLOSE (forward)' : d === 54 ? 'OPEN (aft), switch pressed' : d + ' of 54 degrees toward OPEN'; place(); }
+  sl.addEventListener('input', setSlide);
+  const cut = document.getElementById('cut');
+  function setCut(on){ cut.setAttribute('aria-pressed', on); for (const p of PARTS) if (CLIPPED.has(p.id)){ for (const mm of [meshes[p.id].material, glowMats[p.id], dayMats[p.id]]) if (mm){ mm.clippingPlanes = on ? [plane] : []; mm.needsUpdate = true; } } }
+  cut.addEventListener('click', () => setCut(cut.getAttribute('aria-pressed') !== 'true'));
+  const glowBtn = document.getElementById('glow');
+  function setGlow(on){ glowBtn.setAttribute('aria-pressed', on); hemi.intensity = on ? .10 : .75; key.intensity = on ? .06 : .65; stage.style.background = on ? '#050807' : '';
+    for (const id in glowMats) meshes[id].material = on ? glowMats[id] : dayMats[id];
+    for (const id of STRIPS) if (meshes[id]) meshes[id].material.emissiveIntensity = on ? 1.6 : .9;
+    if (meshes.middle){ meshes.middle.material.emissive = new THREE.Color(on ? 0x2a6a2a : 0x000000); meshes.middle.material.emissiveIntensity = on ? .5 : 0; } }
+  glowBtn.addEventListener('click', () => setGlow(glowBtn.getAttribute('aria-pressed') !== 'true'));
+  function setAll(fn){ for (const p of PARTS){ const v = fn(p); meshes[p.id].visible = v; document.getElementById('part-' + p.id).checked = v; } }
+  document.getElementById('all-on').addEventListener('click', () => setAll(() => true));
+  document.getElementById('inside-only').addEventListener('click', () => setAll(p => !FRONT.has(p.id)));
+  function view(x,y,z,tx,ty,tz){ camera.position.set(x,y,z); controls.target.set(tx,ty,tz); controls.update(); }
+  document.getElementById('v-above').addEventListener('click', () => view(-260,-420,400,0,0,-10));
+  document.getElementById('v-below').addEventListener('click', () => view(300,-380,-330,0,0,-15));
+  document.getElementById('v-seat').addEventListener('click', () => view(560,-120,90,0,-10,-15));
+  document.getElementById('v-top').addEventListener('click', () => view(0,-30,620,0,0,0));
+  const LAYERS = ['top','legends','middle','base','strip_a','strip_b','strip_c','leads'];
+  const CONTROLS = ['toggles','spacers','toggle_metal','boots','linecheck','pot','knob','knob_line','fd_cups','fd_buttons','fd_caps'];
+  const RCVR = ['rcvr_housing','rcvr_door','rcvr_cover','rcvr_frame','rcvr_lever','rcvr_paddle','rcvr_axle','rcvr_switch','rcvr_screws'];
+  const SLEDP = ['standoffs','so_screw','stack_screws','board','board_nuts','boxheader','pinrows','plugs','resistors','ribbon','leads'];
+  const STEPS = [
+    {t:'Panel layers', show:LAYERS, ex:100, v:[-240,-420,330,0,0,30],
+     text:'The three acrylic layers pulled apart. BASE (black) carries every control. MIDDLE (clear) has the nut pockets and three 1.85 mm slots that hold the backlight strips on edge (green). TOP carries the engraved legends. The three red pins are the strip leads coming down through feed slots in BASE, all on the seat side. They join behind the panel and go to the ribbon.'},
+    {t:'Strip route', show:['middle','base','strip_a','strip_b','strip_c','leads','legends'], ex:0, v:[0,-30,560,0,0,0],
+     text:'Straight down with TOP removed and the legends left floating. Strip A runs across the top, down the left side, out under row 1, down beside FUEL and back above TK GATE and CROSS FEED. Strip B does rows 2 to 4 with two hairpins and ends along the bottom. Strip C is the short one beside CLOSE, RCVR and OPEN. Each strip lights only the side to the left of the direction it travels, so every out-and-back pair lights up on one lane and down on the other. Try the backlight button here.'},
+    {t:'1 Controls', show:LAYERS.concat(CONTROLS), ex:55, v:[-260,-420,300,0,0,10],
+     text:'Each toggle goes up through its keyed hole in BASE with a printed spacer behind it and a thin nut in the MIDDLE pocket. The red boot sits on the bushing and is trapped by TOP. The four FILL DISABLE buttons are sunk into the panel so the cap is flush with the legend face when latched and 1 mm proud when off (upper pair shown latched, lower pair off). Each sits in a small printed cup that drops through 13 mm holes in TOP and MIDDLE onto BASE; the button goes down through the cup and a 10 mm hole in BASE, and its own nut behind BASE clamps it. The RCVR LT knob is my first printed design, drawn from the sim, with its pointer at OFF.'},
+    {t:'2 Stack screws', show:['top','middle','base','legends','stack_screws','standoffs','so_screw'], ex:70, v:[-220,-430,180,0,0,-5],
+     text:'No loose nuts. Each of the four M3 stack screws goes in from the front, through all three layers, and threads into a brass hex standoff held behind BASE with my fingers. All four are short 12 mm standoffs that only act as nuts. The connector perfboard has its own two 20 + 8 mm standoffs on the centerline of the FILL DISABLE block, one above the upper pair and one below the lower pair: their M3 x 6 screws go through BASE only, with the heads hidden in pockets in MIDDLE.'},
+    {t:'3 Connector perfboard', show:['base','toggles','spacers','fd_buttons','linecheck','pot'].concat(SLEDP), ex:0, v:[260,-380,-260,20,-35,-15],
+     text:'Seen from below. There is no Mega on this panel. A 50 x 70 perfboard (green) slips over two standoff studs, 28 mm behind BASE, clear of the FILL DISABLE buttons (19.5 deep) and beside the toggles. It carries a keyed 2 x 13 header for the 26-pin ribbon (yellow) that goes to the Mega carrier in the console, blue screw terminal blocks along both long edges where every switch lead lands, two green pluggable pairs on the seat side for the RCVR lever lead and strip B, and six resistors that let the four FILL DISABLE buttons share two lines. The backlight strips are fed from the same ribbon, so the ribbon is the only cable to the panel.'},
+    {t:'4 RCVR lever box', show:['base','middle','top','legends'].concat(RCVR), ex:60, v:[520,-260,220,40,-28,0],
+     text:'The lever box is its own printed unit and needs no holes in the acrylic. The housing (blue) hangs under BASE and its two end blocks fill the ends of the notch in the BASE edge, which is what lines it up. It slides in from the open panel edge. The clamp frame (orange) then lies on the BASE ledge that shows beside TOP and MIDDLE, and two M3 x 10 screws go down through the frame into the end blocks, pinching the acrylic between frame and housing. The lever pivots like the real one: an M3 x 16 screw through the housing is the axle, 6.5 mm under BASE, and the lever swings 27 degrees each way. Below the axle a short tail swings between two stop walls with a magnet pair at each, which gives the snap at CLOSE and OPEN, and a fin reaches down through the cover and presses the microswitch at OPEN. The green side door closes the housing after the lever has gone in sideways. Use the slider to swing the lever from CLOSE to OPEN.'},
+    {t:'5 All together', show:LAYERS.concat(CONTROLS, RCVR, SLEDP), ex:0, v:[300,-400,-300,0,-10,-20],
+     text:'Everything on the panel, from below. The lever box and the connector perfboard both hang from the panel, so the panel lifts out of the console as one piece once the ribbon is unplugged. The green plugs on the seat side point toward the lever box but sit deeper than it, so they pass behind it.'}
+  ];
+  const stepBox = document.getElementById('steps'), stepText = document.getElementById('step-text');
+  STEPS.forEach((s, i) => { const b = document.createElement('button'); b.textContent = s.t; b.id = 'step-' + (i+1); b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => { const show = s.show === 'all' ? null : new Set(s.show); setAll(p => !show || show.has(p.id)); ex.value = s.ex; setExplode(); setCut(false); view(...s.v); stepText.textContent = s.text;
+      for (const o of stepBox.children) o.setAttribute('aria-pressed', o === b); });
+    stepBox.append(b); });
+  setAll(() => true); view(-260,-420,400,0,0,-10);
+  function size(){ const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+  new ResizeObserver(size).observe(stage); size();
+  (function loop(){ controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+})();
+</script>
+</body>
+</html>

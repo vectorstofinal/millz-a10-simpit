@@ -103,6 +103,8 @@ export const files: SiteFile[] = [
     desc: 'DCS-BIOS sketch for the Intercom panel on its own Mega 2560: eight volume pots with pull-to-un-mute switches, HM, master volume, the five-position selector and CALL. v1.0 worked in DCS apart from VOL running backwards; v1.1 flips that one line.' },
   { id: 'intercom-pin-table-pdf', path: '/files/intercom/intercom-pin-table.pdf', name: 'intercom-pin-table.pdf', kind: 'PDF', group: 'Controller box', origin: 'original',
     desc: 'One-page pin table for the Intercom panel as wired and tested: every signal lead, the lug it comes from, its Mega pin and its wire color, with a box to tick as each is tested.' },
+  { id: 'fuel-perfboard-plan-pdf', path: '/files/fuel/fuel-perfboard-plan-v2.pdf', name: 'fuel-perfboard-plan-v2.pdf', kind: 'PDF', group: 'Controller box', origin: 'original',
+    desc: 'Two-page wiring plan for the Fuel panel: the 50 x 70 perfboard from both sides with its 26-pin header, screw terminals and six resistors, the harness on the back of the panel, and the ribbon pin for every control. A plan only, not built yet.' },
   { id: 'intercom-wiring-test-ino', path: '/files/intercom/intercom_wiring_test.ino', name: 'intercom_wiring_test.ino (v1.5)', kind: 'Arduino', group: 'Controller box', origin: 'original',
     desc: 'Plain Arduino sketch, no libraries, for proving the Intercom wiring before DCS. Prints a line in the Serial Monitor whenever a pot, pull switch, selector position or the CALL button changes.' },
   { id: 'seat-emer-brake-dcsbios-ino', path: '/files/controller-box/Seat_EMER_BRAKE_dcsbios.ino', name: 'Seat_EMER_BRAKE_dcsbios.ino (v3)', kind: 'Arduino', group: 'Controller box', origin: 'original',

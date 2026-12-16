@@ -98,3 +98,5 @@ Two things I haven't tested: how the strip looks dimmed by the controller box, w
 - No PCB or sketch yet.
 
 I'll post the cut files and the two printed parts once the panel has actually gone together.
+
+**Update, 2026-12-15:** none of this was cut. The strip route, the button holes and the lever all changed in [the next post](/posts/fuel-panel-strips-perfboard-and-pivot-lever/), and the panel now has a [reference page](/panels/fuel/).

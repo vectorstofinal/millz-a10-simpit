@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCVR lever box 3D · Millz A-10 SimPit</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{ /* layout: full-height bench view; 3D stage left, narrow control column right; stacks on phones */
+  --bg:#eef0ee; --stage:#dfe3e0; --panel:#f8f9f7; --ink:#1c2321; --muted:#5d6865; --line:#c9d0cc; --accent:#1f7a4d; --accent-ink:#ffffff;
+  --display:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#111614; --stage:#1a211e; --panel:#161c1a; --ink:#e6ece8; --muted:#93a09b; --line:#2c3632; --accent:#4fc487; --accent-ink:#0c1410; color-scheme:dark; } }
+:root[data-theme="dark"]{ --bg:#111614; --stage:#1a211e; --panel:#161c1a; --ink:#e6ece8; --muted:#93a09b; --line:#2c3632; --accent:#4fc487; --accent-ink:#0c1410; color-scheme:dark; }
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--display);font-size:14px;line-height:1.4;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:12px 16px;border-bottom:1px solid var(--line)}
+h1{font-size:17px;font-weight:600;margin:0;text-wrap:balance}
+header p{margin:0;color:var(--muted);font-size:13px}
+main{flex:1;min-height:0;display:flex}
+#stage{flex:1;min-width:0;position:relative;background:var(--stage)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#hint{position:absolute;left:16px;bottom:12px;color:var(--muted);font-size:12px;pointer-events:none}
+#msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted)}
+aside{width:290px;flex:none;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:18px}
+h2{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.val{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+li label{display:flex;align-items:center;gap:8px;padding:4px 4px;border-radius:5px;cursor:pointer}
+li label:hover{background:var(--stage)}
+li input{accent-color:var(--accent);margin:0}
+.sw{width:12px;height:12px;border-radius:3px;border:1px solid var(--line);flex:none}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:13px}
+dt{color:var(--muted)} dd{margin:0;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;text-align:right}
+.note{color:var(--muted);font-size:12px;margin:0}
+@media (max-width:720px){ main{flex-direction:column} #stage{flex:none;height:56%} aside{width:auto;flex:1;border-left:0;border-top:1px solid var(--line)} }
+</style>
+</head>
+<body>
+<header><a href="/panels/rcvr-lever/" style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);text-decoration:none;flex-basis:100%">&larr; MILLZ A-10 SIMPIT · RCVR LEVER BOX PAGE</a><h1>RCVR lever box: the pivoting air refuel lever for the Fuel panel</h1><p>The print model, v3.6, updated 2026-12-15. Six printed parts, one screw as the axle, four magnets and one microswitch. The handle (lever and paddle) is printed. The housing, door and cover in this version are not printed yet. The microswitch and the acrylic are stand-in shapes. See it on the whole panel in the <a href="/3d/fuel-panel/" style="color:var(--accent)">Fuel panel model</a>.</p></header>
+<main>
+  <div id="stage"><canvas id="c"></canvas><div id="msg">Loading the model</div><div id="hint">Drag to rotate. Scroll or pinch to zoom. Right-drag or two fingers to pan.</div></div>
+  <aside>
+    <section><h2>View</h2><div class="row"><button id="v-seat">From the seat</button><button id="v-edge">From the panel edge</button><button id="v-below">From below</button><button id="v-top">Straight down</button></div></section>
+    <section><h2>How it goes together</h2><div class="row" id="steps"></div><p class="note" id="step-text" style="margin-top:8px">Pick a step to see which parts it uses. Printed parts are blue, green, orange and gray. Screws and magnets are silver.</p></section>
+    <section><h2>Swing the lever</h2><input id="slide" type="range" min="0" max="54" value="0" aria-label="RCVR lever position"><div class="val"><span id="slide-val">CLOSE (forward)</span></div></section>
+    <section><h2>Pull apart</h2><input id="explode" type="range" min="0" max="100" value="0" aria-label="Explode distance"><div class="val"><span id="explode-val">0</span> % exploded</div></section>
+    <section><h2>Cut open</h2><div class="row"><button id="cut" aria-pressed="false">Remove the outer half of the box</button></div><p class="note" style="margin-top:8px">Shows the tail between its two stop walls, the magnets, and the fin reaching the switch.</p></section>
+    <section><h2>Parts</h2><div class="row" style="margin-bottom:8px"><button id="all-on">Show all</button><button id="printed-only">Printed parts only</button></div><ul id="parts"></ul></section>
+    <section><h2>Key sizes, mm</h2><dl>
+      <dt>Housing</dt><dd>16.8 x 75.9 x 16</dd><dt>Depth under BASE</dt><dd>25.6</dd><dt>Swing</dt><dd>27 deg each way</dd><dt>Travel at the paddle</dt><dd>about 33</dd><dt>Axle</dt><dd>M3 x 16, 6.5 under BASE</dd><dt>Magnets</dt><dd>6 x 3, four</dd><dt>Magnet bores</dt><dd>6.3</dd><dt>Paddle</dt><dd>24.1 x 37.1 x 14.4</dd><dt>Thumb dish</dt><dd>1.3 deep</dd><dt>Tenon</dt><dd>16 x 4 x 3.6</dd><dt>Stem offset</dt><dd>5 outboard</dd><dt>Switch pegs</dt><dd>2.35, 9.5 apart</dd><dt>Door fit</dt><dd>0.15 a side</dd><dt>Cover screws</dt><dd>M3 x 6, four</dd><dt>Clamp screws</dt><dd>M3 x 10, two</dd></dl></section>
+  </aside>
+</main>
+<script type="importmap">{"imports":{"three":"/3d/vendor/three.module.js","three/addons/":"/3d/vendor/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+THREE.ColorManagement.enabled = false;
+let PARTS = [];
+const CLIPPED = new Set(['housing','door','cover','frame','base','upper','mag_h']);
+const METAL = new Set(['axle','cover_screws','clamp_screws','mag_h','mag_l']);
+const PRINTED = new Set(['housing','door','cover','frame','lever','paddle']);
+const msg = document.getElementById('msg'), canvas = document.getElementById('c'), stage = document.getElementById('stage');
+function fail(t){ msg.textContent = t; msg.style.display = 'flex'; }
+(async function(){
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); } catch(e){ return fail('This browser could not start WebGL, so the 3D view is unavailable.'); }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.localClippingEnabled = true; renderer.useLegacyLights = true; renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 2, 3000); camera.up.set(0,0,1);
+  const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = .12;
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x556060, .75); scene.add(hemi); const key = new THREE.DirectionalLight(0xffffff, .65); camera.add(key); key.position.set(-.4,.6,1); scene.add(camera);
+  try { const r = await fetch('mesh.json'); if (!r.ok) throw 0; PARTS = await r.json(); } catch(e){ return fail('The model file did not load. Reload the page to try again.'); }
+  const plane = new THREE.Plane(new THREE.Vector3(-1,0,0), 66.0), meshes = {}, list = document.getElementById('parts');
+  for (const p of PARTS){
+    const g = new THREE.BufferGeometry(); const pos = new Float32Array(p.v.length); for (let i = 0; i < pos.length; i++) pos[i] = p.v[i] / 100; g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(p.f);
+    const col = new THREE.Color(p.color[0], p.color[1], p.color[2]);
+    const smooth = p.id === 'paddle'; if (smooth) g.computeVertexNormals();
+    const m = new THREE.MeshStandardMaterial({color:col, flatShading:!smooth, metalness:METAL.has(p.id)?.55:.05, roughness:METAL.has(p.id)?.4:.75, side:THREE.DoubleSide});
+    if (p.id === 'upper'){ m.transparent = true; m.opacity = .45; m.depthWrite = false; }
+    const mesh = new THREE.Mesh(g, m); scene.add(mesh); meshes[p.id] = mesh;
+    const li = document.createElement('li'), lab = document.createElement('label'), cb = document.createElement('input'), sw = document.createElement('span'), tx = document.createElement('span');
+    cb.type = 'checkbox'; cb.checked = true; cb.id = 'part-' + p.id; cb.addEventListener('change', () => { mesh.visible = cb.checked; });
+    sw.className = 'sw'; sw.style.background = '#' + col.getHexString(); tx.textContent = p.label; lab.append(cb, sw, tx); li.append(lab); list.append(li);
+  }
+  msg.style.display = 'none';
+  const ex = document.getElementById('explode'), exv = document.getElementById('explode-val'), sl = document.getElementById('slide'), slv = document.getElementById('slide-val');
+  let EXONLY = null;
+  function place(){ const t = ex.value/100, a = +sl.value * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); for (const p of PARTS){ const m = meshes[p.id], e = Array.isArray(p.explode) ? p.explode : [0,0,p.explode], k = (EXONLY && !EXONLY.has(p.id)) ? 0 : t * 1.3; if (p.slide){ const y = p.pivot[0], z = p.pivot[1]; m.rotation.x = a; m.position.x = e[0]*k; m.position.y = y - (y*c - z*s) + e[1]*k; m.position.z = z - (y*s + z*c) + e[2]*k; } else m.position.set(e[0]*k, e[1]*k, e[2]*k); } }
+  function setExplode(){ exv.textContent = ex.value; place(); }
+  ex.addEventListener('input', () => { EXONLY = null; setExplode(); });
+  function setSlide(){ const d = +sl.value; slv.textContent = d === 0 ? 'CLOSE (forward)' : d === 54 ? 'OPEN (aft), switch pressed' : d === 27 ? 'Upright, halfway' : d + ' of 54 degrees toward OPEN'; place(); }
+  sl.addEventListener('input', setSlide);
+  const cut = document.getElementById('cut');
+  function setCut(on){ cut.setAttribute('aria-pressed', on); for (const p of PARTS) if (CLIPPED.has(p.id)){ const mm = meshes[p.id].material; mm.clippingPlanes = on ? [plane] : []; mm.needsUpdate = true; } }
+  cut.addEventListener('click', () => setCut(cut.getAttribute('aria-pressed') !== 'true'));
+  function setAll(fn){ for (const p of PARTS){ const v = fn(p); meshes[p.id].visible = v; document.getElementById('part-' + p.id).checked = v; } }
+  document.getElementById('all-on').addEventListener('click', () => setAll(() => true));
+  document.getElementById('printed-only').addEventListener('click', () => setAll(p => PRINTED.has(p.id)));
+  const C = [64, -28.6, 4], K = .72;
+  function view(x,y,z,tx,ty,tz,k){ k = k || K; camera.position.set(tx+(x-tx)*k, ty+(y-ty)*k, tz+(z-tz)*k); controls.target.set(tx,ty,tz); controls.update(); }
+  document.getElementById('v-seat').addEventListener('click', () => view(300,-150,120,...C));
+  document.getElementById('v-edge').addEventListener('click', () => view(330,-40,30,...C));
+  document.getElementById('v-below').addEventListener('click', () => view(230,-170,-170,64,-28.6,-6));
+  document.getElementById('v-top').addEventListener('click', () => view(64,-40,330,64,-28.6,0));
+  const BOX = ['housing','mag_h'], HANDLE = ['lever','mag_l','paddle'];
+  const STEPS = [
+    {t:'All the parts', show:'all', ex:100, cut:false, a:0, v:[330,-230,90,64,-28.6,-8],
+     text:'Everything pulled apart. From the top: two clamp screws, the orange clamp frame, the acrylic, then the blue housing with the lever beside it, the green side door, and at the bottom the cover with the microswitch on its pegs and four cover screws. The axle screw comes in from the far side.'},
+    {t:'1 Magnets', show:BOX.concat(['lever','mag_l']), ex:70, cut:false, a:27, v:[300,-120,60,70,-28.6,-8],
+     text:'Four 6 x 3 mm magnets, glued in with CA. Two go in the lever tail, one on each side, and two in the stop walls of the housing, reached through the side opening. Each pair has to attract, so check that before the glue goes on.'},
+    {t:'2 Lever in', show:BOX.concat(HANDLE), ex:55, cut:false, a:27, v:[300,-170,110,70,-28.6,4],
+     text:'The lever goes in sideways through the open side of the housing, with its stem in the slot. The paddle can already be glued on. The hub and tail are 10.4 mm wide and the slot is 4.5, so this is the only way in.'},
+    {t:'3 Axle', show:BOX.concat(HANDLE, ['axle']), ex:70, only:['axle'], cut:false, a:27, v:[-250,-170,70,60,-28.6,4],
+     text:'Seen from the other side. One M3 x 16 screw is the axle. It goes in from the closed face of the housing, through the wall and the lever hub, and cuts its own thread in the plastic. Stop when the head touches, and check that the lever still swings freely.'},
+    {t:'4 Door', show:BOX.concat(HANDLE, ['axle','door']), ex:70, only:['door'], cut:false, a:27, v:[300,-150,-40,66,-28.6,-12],
+     text:'The green side door slides up from the bottom on two dovetail ribs until it stops. The tip of the axle screw goes into the hole in the door. No screws: the cover traps the door from below and the clamp frame from above.'},
+    {t:'5 Switch and cover', show:BOX.concat(HANDLE, ['axle','door','switch','cover','cover_screws']), ex:70, only:['switch','cover','cover_screws'], cut:false, a:27, v:[260,-170,-150,64,-28.6,-22],
+     text:'The microswitch presses onto the two pegs on the cover. With the lever standing upright the cover passes over the fin, and four M3 x 6 screws hold it. With the lever at either stop the cover catches the fin and will not go on.'},
+    {t:'6 Into the panel', show:'all', ex:70, only:['frame','clamp_screws'], cut:false, a:0, v:[300,-190,130,58,-28.6,8],
+     text:'The finished box goes under BASE from the open panel edge, with its two end blocks in the ends of the notch. The orange clamp frame lies on the BASE ledge, and two M3 x 10 screws go down through the frame into the end blocks, pinching the acrylic. No holes in the acrylic are needed, and the lever comes out with the panel.'},
+    {t:'How it works', show:'all', ex:0, cut:true, a:0, v:[330,-90,10,64,-28.6,-6],
+     text:'Cut open, from the panel edge. Move the slider. The tail below the axle swings between two sloped stop walls, and a magnet pair at each wall gives the snap at CLOSE and at OPEN. At OPEN the fin at the bottom of the lever presses the microswitch arm.'}
+  ];
+  const stepBox = document.getElementById('steps'), stepText = document.getElementById('step-text');
+  STEPS.forEach((s, i) => { const b = document.createElement('button'); b.textContent = s.t; b.id = 'step-' + (i+1); b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => { const show = s.show === 'all' ? null : new Set(s.show); setAll(p => !show || show.has(p.id)); EXONLY = s.only ? new Set(s.only) : null; ex.value = s.ex; sl.value = s.a; setSlide(); setExplode(); setCut(s.cut); view(...s.v, s.cut ? K : (s.ex >= 100 ? 1.05 : .86)); stepText.textContent = s.text;
+      for (const o of stepBox.children) o.setAttribute('aria-pressed', o === b); });
+    stepBox.append(b); });
+  setAll(() => true); view(300,-150,120,...C);
+  function size(){ const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+  new ResizeObserver(size).observe(stage); size();
+  (function loop(){ controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+})();
+</script>
+</body>
+</html>
