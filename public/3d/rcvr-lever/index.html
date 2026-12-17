@@ -45,7 +45,7 @@ dt{color:var(--muted)} dd{margin:0;font-family:var(--mono);font-size:12px;font-v
 </style>
 </head>
 <body>
-<header><a href="/panels/rcvr-lever/" style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);text-decoration:none;flex-basis:100%">&larr; MILLZ A-10 SIMPIT · RCVR LEVER BOX PAGE</a><h1>RCVR lever box: the pivoting air refuel lever for the Fuel panel</h1><p>The print model, v3.6, updated 2026-12-15. Six printed parts, one screw as the axle, four magnets and one microswitch. The handle (lever and paddle) is printed. The housing, door and cover in this version are not printed yet. The microswitch and the acrylic are stand-in shapes. See it on the whole panel in the <a href="/3d/fuel-panel/" style="color:var(--accent)">Fuel panel model</a>.</p></header>
+<header><a href="/panels/rcvr-lever/" style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);text-decoration:none;flex-basis:100%">&larr; MILLZ A-10 SIMPIT · RCVR LEVER BOX PAGE</a><h1>RCVR lever box: the pivoting air refuel lever for the Fuel panel</h1><p>The print model, v3.7, updated 2026-12-17. Six printed parts, one screw as the axle, eight magnets and one microswitch. This version is printed and assembled. The microswitch and the acrylic are stand-in shapes. See it on the whole panel in the <a href="/3d/fuel-panel/" style="color:var(--accent)">Fuel panel model</a>.</p></header>
 <main>
   <div id="stage"><canvas id="c"></canvas><div id="msg">Loading the model</div><div id="hint">Drag to rotate. Scroll or pinch to zoom. Right-drag or two fingers to pan.</div></div>
   <aside>
@@ -53,10 +53,10 @@ dt{color:var(--muted)} dd{margin:0;font-family:var(--mono);font-size:12px;font-v
     <section><h2>How it goes together</h2><div class="row" id="steps"></div><p class="note" id="step-text" style="margin-top:8px">Pick a step to see which parts it uses. Printed parts are blue, green, orange and gray. Screws and magnets are silver.</p></section>
     <section><h2>Swing the lever</h2><input id="slide" type="range" min="0" max="54" value="0" aria-label="RCVR lever position"><div class="val"><span id="slide-val">CLOSE (forward)</span></div></section>
     <section><h2>Pull apart</h2><input id="explode" type="range" min="0" max="100" value="0" aria-label="Explode distance"><div class="val"><span id="explode-val">0</span> % exploded</div></section>
-    <section><h2>Cut open</h2><div class="row"><button id="cut" aria-pressed="false">Remove the outer half of the box</button></div><p class="note" style="margin-top:8px">Shows the tail between its two stop walls, the magnets, and the fin reaching the switch.</p></section>
+    <section><h2>Cut open</h2><div class="row"><button id="cut" aria-pressed="false">Remove the outer half of the box</button></div><p class="note" style="margin-top:8px">Shows the tail between its two stop walls, the magnet stacks in the tail, and the fin reaching the switch.</p></section>
     <section><h2>Parts</h2><div class="row" style="margin-bottom:8px"><button id="all-on">Show all</button><button id="printed-only">Printed parts only</button></div><ul id="parts"></ul></section>
     <section><h2>Key sizes, mm</h2><dl>
-      <dt>Housing</dt><dd>16.8 x 75.9 x 16</dd><dt>Depth under BASE</dt><dd>25.6</dd><dt>Swing</dt><dd>27 deg each way</dd><dt>Travel at the paddle</dt><dd>about 33</dd><dt>Axle</dt><dd>M3 x 16, 6.5 under BASE</dd><dt>Magnets</dt><dd>6 x 3, four</dd><dt>Magnet bores</dt><dd>6.3</dd><dt>Paddle</dt><dd>24.1 x 37.1 x 14.4</dd><dt>Thumb dish</dt><dd>1.3 deep</dd><dt>Tenon</dt><dd>16 x 4 x 3.6</dd><dt>Stem offset</dt><dd>5 outboard</dd><dt>Switch pegs</dt><dd>2.35, 9.5 apart</dd><dt>Door fit</dt><dd>0.15 a side</dd><dt>Cover screws</dt><dd>M3 x 6, four</dd><dt>Clamp screws</dt><dd>M3 x 10, two</dd></dl></section>
+      <dt>Housing</dt><dd>16.8 x 75.9 x 26.5</dd><dt>Depth under BASE</dt><dd>36.1</dd><dt>Swing</dt><dd>27 deg each way</dd><dt>Travel at the paddle</dt><dd>about 33</dd><dt>Axle</dt><dd>M3 x 16, 6.5 under BASE</dd><dt>Magnets</dt><dd>6 x 3, eight, no glue</dd><dt>Magnet slots</dt><dd>6.2 wide, 0.2 crush ribs</dd><dt>Tail</dt><dd>19.7 below the axle</dd><dt>Paddle</dt><dd>24.1 x 37.1 x 14.4</dd><dt>Thumb dish</dt><dd>1.3 deep</dd><dt>Tenon</dt><dd>16 x 4 x 3.6</dd><dt>Stem offset</dt><dd>5 outboard</dd><dt>Switch pegs</dt><dd>2.35, 9.5 apart</dd><dt>Door fit</dt><dd>0.15 a side</dd><dt>Cover screws</dt><dd>M3 x 6, four</dd><dt>Clamp screws</dt><dd>M3 x 10, two</dd><dt>Hold-down screws</dt><dd>M3 x 10, two, through BASE</dd></dl></section>
   </aside>
 </main>
 <script type="importmap">{"imports":{"three":"/3d/vendor/three.module.js","three/addons/":"/3d/vendor/jsm/"}}</script>
@@ -66,7 +66,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 THREE.ColorManagement.enabled = false;
 let PARTS = [];
 const CLIPPED = new Set(['housing','door','cover','frame','base','upper','mag_h']);
-const METAL = new Set(['axle','cover_screws','clamp_screws','mag_h','mag_l']);
+const METAL = new Set(['axle','cover_screws','clamp_screws','hold_screws','mag_h','mag_l']);
 const PRINTED = new Set(['housing','door','cover','frame','lever','paddle']);
 const msg = document.getElementById('msg'), canvas = document.getElementById('c'), stage = document.getElementById('stage');
 function fail(t){ msg.textContent = t; msg.style.display = 'flex'; }
@@ -112,22 +112,24 @@ function fail(t){ msg.textContent = t; msg.style.display = 'flex'; }
   document.getElementById('v-top').addEventListener('click', () => view(64,-40,330,64,-28.6,0));
   const BOX = ['housing','mag_h'], HANDLE = ['lever','mag_l','paddle'];
   const STEPS = [
-    {t:'All the parts', show:'all', ex:100, cut:false, a:0, v:[330,-230,90,64,-28.6,-8],
-     text:'Everything pulled apart. From the top: two clamp screws, the orange clamp frame, the acrylic, then the blue housing with the lever beside it, the green side door, and at the bottom the cover with the microswitch on its pegs and four cover screws. The axle screw comes in from the far side.'},
-    {t:'1 Magnets', show:BOX.concat(['lever','mag_l']), ex:70, cut:false, a:27, v:[300,-120,60,70,-28.6,-8],
-     text:'Four 6 x 3 mm magnets, glued in with CA. Two go in the lever tail, one on each side, and two in the stop walls of the housing, reached through the side opening. Each pair has to attract, so check that before the glue goes on.'},
-    {t:'2 Lever in', show:BOX.concat(HANDLE), ex:55, cut:false, a:27, v:[300,-170,110,70,-28.6,4],
-     text:'The lever goes in sideways through the open side of the housing, with its stem in the slot. The paddle can already be glued on. The hub and tail are 10.4 mm wide and the slot is 4.5, so this is the only way in.'},
-    {t:'3 Axle', show:BOX.concat(HANDLE, ['axle']), ex:70, only:['axle'], cut:false, a:27, v:[-250,-170,70,60,-28.6,4],
-     text:'Seen from the other side. One M3 x 16 screw is the axle. It goes in from the closed face of the housing, through the wall and the lever hub, and cuts its own thread in the plastic. Stop when the head touches, and check that the lever still swings freely.'},
-    {t:'4 Door', show:BOX.concat(HANDLE, ['axle','door']), ex:70, only:['door'], cut:false, a:27, v:[300,-150,-40,66,-28.6,-12],
-     text:'The green side door slides up from the bottom on two dovetail ribs until it stops. The tip of the axle screw goes into the hole in the door. No screws: the cover traps the door from below and the clamp frame from above.'},
-    {t:'5 Switch and cover', show:BOX.concat(HANDLE, ['axle','door','switch','cover','cover_screws']), ex:70, only:['switch','cover','cover_screws'], cut:false, a:27, v:[260,-170,-150,64,-28.6,-22],
-     text:'The microswitch presses onto the two pegs on the cover. With the lever standing upright the cover passes over the fin, and four M3 x 6 screws hold it. With the lever at either stop the cover catches the fin and will not go on.'},
-    {t:'6 Into the panel', show:'all', ex:70, only:['frame','clamp_screws'], cut:false, a:0, v:[300,-190,130,58,-28.6,8],
-     text:'The finished box goes under BASE from the open panel edge, with its two end blocks in the ends of the notch. The orange clamp frame lies on the BASE ledge, and two M3 x 10 screws go down through the frame into the end blocks, pinching the acrylic. No holes in the acrylic are needed, and the lever comes out with the panel.'},
-    {t:'How it works', show:'all', ex:0, cut:true, a:0, v:[330,-90,10,64,-28.6,-6],
-     text:'Cut open, from the panel edge. Move the slider. The tail below the axle swings between two sloped stop walls, and a magnet pair at each wall gives the snap at CLOSE and at OPEN. At OPEN the fin at the bottom of the lever presses the microswitch arm.'}
+    {t:'All the parts', show:'all', ex:100, cut:false, a:0, v:[340,-240,80,64,-28.6,-14],
+     text:'Everything pulled apart. From the top: the clamp screws and the two hold-down screws, the orange clamp frame, the acrylic, then the blue housing with the lever beside it, the green side door, and at the bottom the cover with the microswitch on its pegs and four cover screws. The axle screw comes in from the far side.'},
+    {t:'1 Lever magnets', show:['lever','mag_l'], ex:0, cut:false, a:27, v:[220,-110,10,70,-28.6,-8],
+     text:'Two square slots go through the lever tail, open on this face. Let two 6 x 3 mm magnets snap together and push the stack into a slot, then the same for the second slot. Either way round works. Small ribs in the slots hold them, so there is no glue.'},
+    {t:'2 Housing magnets', show:BOX.concat(['lever','mag_l']), ex:70, cut:false, a:27, v:[300,-120,40,70,-28.6,-12],
+     text:'Four more magnets go in one at a time, in slots right behind the two stop faces, reached through the open side. To get the polarity right, touch a magnet to the side of the tail at one stack and let it grab. Mark the face that points away from the lever, lift it off, and push it into the slot facing that spot with the mark pointing away from the cavity.'},
+    {t:'3 Lever in', show:BOX.concat(HANDLE), ex:55, cut:false, a:27, v:[300,-170,100,70,-28.6,0],
+     text:'The lever goes in sideways through the open side of the housing, with its stem in the slot. The paddle can already be glued on. The hub and tail are 10.4 mm wide and the slot is 4.5, so this is the only way in. It jumps to one stop as soon as it is in.'},
+    {t:'4 Axle', show:BOX.concat(HANDLE, ['axle']), ex:70, only:['axle'], cut:false, a:27, v:[-250,-170,70,60,-28.6,0],
+     text:'Seen from the other side. One M3 x 16 screw is the axle. It goes in from the closed face of the housing, through the wall and the lever hub, and cuts its own thread in the plastic. Stop when the head touches, and check that the lever still swings and snaps both ways.'},
+    {t:'5 Door', show:BOX.concat(HANDLE, ['axle','door']), ex:70, only:['door'], cut:false, a:27, v:[300,-150,-60,66,-28.6,-18],
+     text:'The green side door slides up from the bottom on two dovetail ribs until its ears stop. The tip of the axle screw goes into the hole in the door. The door closes every magnet slot, so no magnet can walk out. No screws: the cover traps the door from below and the clamp frame from above.'},
+    {t:'6 Switch and cover', show:BOX.concat(HANDLE, ['axle','door','switch','cover','cover_screws']), ex:70, only:['switch','cover','cover_screws'], cut:false, a:27, v:[280,-190,-150,64,-28.6,-42],
+     text:'The microswitch presses onto the two pegs on the cover. With the lever held upright the cover passes over the fin, and four M3 x 6 screws hold it. With the lever at either stop the cover catches the fin and will not go on.'},
+    {t:'7 Into the panel', show:'all', ex:70, only:['frame','clamp_screws','hold_screws'], cut:false, a:0, v:[300,-190,130,58,-28.6,4],
+     text:'The finished box goes under BASE from the open panel edge, with its two end blocks in the ends of the notch. Two M3 x 10 screws go down through BASE into the housing, and their heads sit in pockets in the MIDDLE layer, so the box goes on before MIDDLE and TOP. The orange clamp frame lies on the BASE ledge, and two more M3 x 10 go through it into the end blocks.'},
+    {t:'How it works', show:'all', ex:0, cut:true, a:0, v:[340,-90,0,64,-28.6,-12],
+     text:'Cut open, from the panel edge. Move the slider. The tail below the axle carries two stacks of magnets and swings between two sloped stop walls with magnets behind them. That gives the snap at CLOSE and at OPEN. At OPEN the fin at the bottom of the lever presses the microswitch arm.'}
   ];
   const stepBox = document.getElementById('steps'), stepText = document.getElementById('step-text');
   STEPS.forEach((s, i) => { const b = document.createElement('button'); b.textContent = s.t; b.id = 'step-' + (i+1); b.setAttribute('aria-pressed', 'false');

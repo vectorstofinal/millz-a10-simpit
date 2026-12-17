@@ -138,4 +138,6 @@ The rule I'm taking from this: for anything made of several printed parts, move 
 - Perfboard: planned, not built.
 - Sketch: not written.
 
+**Update, 2026-12-17:** the lever box is printed and assembled. The side-door box went together, but glue from the magnets got into the dovetails and the snap was weak, so the printed one has eight magnets pressed in without glue. It is 36 mm deep under the base now, which I checked against the console, and it fits. The snap is not great but good enough. The [lever box page](/panels/rcvr-lever/) has photos. Its lead also moved from a pluggable pair to a screw block on the perfboard, and the linked plan is the newer one.
+
 Both pages have the numbers, and both have a model to take apart: the [Fuel panel](/3d/fuel-panel/) and the [lever box](/3d/rcvr-lever/).

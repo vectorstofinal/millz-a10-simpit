@@ -2,7 +2,7 @@
 layout: ../../layouts/Page.astro
 title: Fuel System Control panel
 eyebrow: Panel reference · Left console
-lede: Nine toggles, LINE CHECK, four latching FILL DISABLE buttons, the RCVR LT dimmer and the air refuel lever. Fully drawn, with the lever handle printed. No acrylic is cut yet.
+lede: Nine toggles, LINE CHECK, four latching FILL DISABLE buttons, the RCVR LT dimmer and the air refuel lever. Fully drawn, with the lever box printed and assembled. No acrylic is cut yet.
 description: Fuel System Control panel for the Millz A-10C sim cockpit. Three acrylic layers, three single-sided backlight strips, flush latching buttons, a perfboard with a 26-pin ribbon to the Mega carrier PCB, and the DCS-BIOS control names.
 console: Left console
 status: Designed (draft 8). No acrylic cut yet. Lever handle printed.
@@ -15,9 +15,9 @@ photo: /img/fuel-3d.jpg
   <figcaption>The whole panel as a 3D model. <a href="/3d/fuel-panel/">Open it in 3D</a> to turn it around, step through how it goes together, swing the lever and switch the backlight on.</figcaption>
 </figure>
 
-<div class="note">Last updated 2026-12-15. <strong>This panel is a design, not a build yet.</strong> <strong>Done:</strong> all three layers drawn (draft 8), every part on hand and measured, wiring planned, the RCVR lever handle printed. <strong>Not done yet:</strong> a test coupon for the new slots and holes, cutting the acrylic, printing the toggle spacers, boots, button cups and knob, building the perfboard, the sketch. Everything below is as drawn unless it says tested.</div>
+<div class="note">Last updated 2026-12-17. <strong>This panel is a design, not a build yet.</strong> <strong>Done:</strong> all three layers drawn (draft 8), every part on hand and measured, wiring planned, the RCVR lever box printed and assembled. <strong>Not done yet:</strong> a test coupon for the new slots and holes, cutting the acrylic, printing the toggle spacers, boots, button cups and knob, building the perfboard, the sketch. Everything below is as drawn unless it says tested.</div>
 
-The air refuel lever at the edge of this panel is its own printed unit with its own page: [RCVR lever box](/panels/rcvr-lever/).
+The air refuel lever at the edge of this panel is its own printed unit with its own page: [RCVR lever box](/panels/rcvr-lever/). It is printed and assembled. It hangs 36 mm below the base, 10 mm from the edge of the perfboard, and it will be held by its clamp frame plus two M3 x 10 screws through the base, which the drawing now has holes for.
 
 ## At a glance
 
@@ -123,13 +123,13 @@ The new route is a comb. A spine runs down the left side, and a finger runs out 
 
 - All three are single strips, one per slot. No back-to-back pairs, which were fiddly on the Intercom.
 - Slot width 1.85 mm. The two hairpins have a radius of about 3.3 mm, which I haven't tried on a real strip yet.
-- Strip B is fed through the perfboard on a pluggable pair. A and C share a pair of screw terminals.
+- Strip B is fed through the perfboard on its own pair of screw terminals. A and C share another pair.
 - What I measured before on one 700 mm strip fed from one end: 0.29 A at 12 V, and 11.86 V at the far end.
 
 ## Behind the panel
 
 <figure>
-  <img src="/img/fuel-d8-behind.jpg" alt="The panel model from below: pink toggle bodies in rows, a green perfboard with blue screw terminal blocks standing off the back of the panel, a yellow ribbon cable leaving it, and the blue RCVR lever box along one edge" loading="lazy" width="910" height="654" />
+  <img src="/img/fuel-behind-v37.jpg" alt="The panel model from below: pink toggle bodies in rows, a green perfboard with blue screw terminal blocks standing off the back of the panel, a yellow ribbon cable leaving it, and the blue RCVR lever box with its green door along one edge" loading="lazy" width="611" height="434" />
   <figcaption>From below, in the model: toggles, the perfboard with its ribbon, and the lever box along the edge.</figcaption>
 </figure>
 
@@ -142,18 +142,18 @@ The new route is a comb. A spine runs down the left side, and a finger runs out 
 
 <figure>
   <img src="/img/fuel-terminal-blocks.jpg" alt="Loose blue two-way and three-way screw terminal blocks and green pluggable two-way header and plug pairs on a wooden bench" loading="lazy" width="1400" height="1364" />
-  <figcaption>The terminals for the perfboard. Blue screw blocks for the switch leads, green pluggable pairs for the lever box lead and one strip. Both kinds fit every second perfboard hole.</figcaption>
+  <figcaption>The terminals for the perfboard. Blue screw blocks for the switch leads, and the green pluggable pairs I first planned for the lever box lead and one strip. The plan now uses blue blocks only. With the deeper lever box a plug would touch its switch, and I want nothing hanging lower than the lever box on that side. Both kinds fit every second perfboard hole.</figcaption>
 </figure>
 
 ## Wiring plan
 
 <figure>
-  <a href="/files/fuel/fuel-perfboard-plan-v2.pdf"><img src="/img/fuel-perfboard-plan.png" alt="Drawing of the perfboard from both sides. Component side: a 26-pin header in the middle, blue terminal blocks down both long edges, green plug pairs at two corners and six resistors, each terminal labeled with its control and ribbon pin. Solder side: the wire runs from each header pin to its terminal." loading="lazy" width="1600" height="1035" /></a>
-  <figcaption>The perfboard plan: parts side, solder side and the soldering order. <a href="/files/fuel/fuel-perfboard-plan-v2.pdf">PDF, two pages</a>. A plan only. Not built.</figcaption>
+  <a href="/files/fuel/fuel-perfboard-plan-v4.pdf"><img src="/img/fuel-perfboard-plan-v4.png" alt="Drawing of the perfboard from both sides. Component side: a 26-pin header in the middle, blue terminal blocks down both long edges, and six resistors, each terminal labeled with its control and ribbon pin. Solder side: the wire runs from each header pin to its terminal." loading="lazy" width="1600" height="1035" /></a>
+  <figcaption>The perfboard plan: parts side, solder side and the soldering order. <a href="/files/fuel/fuel-perfboard-plan-v4.pdf">PDF, two pages</a>. A plan only. Not built.</figcaption>
 </figure>
 
 <figure>
-  <a href="/files/fuel/fuel-perfboard-plan-v2.pdf"><img src="/img/fuel-harness-plan.png" alt="Back view of the panel with the two ground chains drawn in green, and a table listing each terminal, its ribbon pin, Mega pin, control and wire length" loading="lazy" width="1600" height="1035" /></a>
+  <a href="/files/fuel/fuel-perfboard-plan-v4.pdf"><img src="/img/fuel-harness-plan-v4.png" alt="Back view of the panel with the two ground chains drawn in green, and a table listing each terminal, its ribbon pin, Mega pin, control and wire length" loading="lazy" width="1600" height="1035" /></a>
   <figcaption>Page two: the ground chains on the back of the panel and the cut length for every lead.</figcaption>
 </figure>
 
@@ -178,7 +178,7 @@ Those are calculated values. The sketch will split them at 933, 729 and 579. Tha
 | Red toggle boot | 9 | One test print fit. The set is not printed |
 | FILL DISABLE cup | 4 | Drawn |
 | RCVR LT knob | 1 | Drawn |
-| [RCVR lever box](/panels/rcvr-lever/) | 6 parts | Handle printed. Box redrawn, not printed |
+| [RCVR lever box](/panels/rcvr-lever/) | 6 parts | Printed and assembled |
 
 <figure>
   <img src="/img/fuel-rcvr-lt-knob-v1.png" alt="Four views of a gray knob model: a round skirt, a tapered hub, a flared wing at the back and a sloping pointer wing with a white arrow, plus the underside with a keyed bore" loading="lazy" width="1600" height="448" />
@@ -195,7 +195,7 @@ The knob is 26 mm across the skirt and 15 tall, with the same keyed bore I use o
 
 ## Files
 
-- [fuel-perfboard-plan-v2.pdf](/files/fuel/fuel-perfboard-plan-v2.pdf): the perfboard layout, harness and pin plan.
+- [fuel-perfboard-plan-v4.pdf](/files/fuel/fuel-perfboard-plan-v4.pdf): the perfboard layout, harness and pin plan.
 - The cut files, the printed parts and the sketch will go here once the panel has gone together.
 
 ## Build log
